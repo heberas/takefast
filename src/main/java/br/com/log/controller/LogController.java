@@ -58,7 +58,7 @@ public class LogController {
 	@PutMapping("/update/{id}")
 	public ResponseEntity<HttpStatus> updateLog(@PathVariable("id") long id, @RequestBody Log log)
 			throws RoleInfoNotFoundException {
-
+		
 		logService.updateLogById(id, log);
 
 		return new ResponseEntity<HttpStatus>(HttpStatus.OK);
