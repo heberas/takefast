@@ -8,6 +8,7 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
+import javax.validation.constraints.NotNull;
 
 @Entity
 @Table(name = "log_chibata")
@@ -19,10 +20,15 @@ public class Log {
 	@GeneratedValue(strategy=GenerationType.SEQUENCE, generator = "id_Sequence")
     @SequenceGenerator(name = "id_Sequence", sequenceName = "ID_SEQ")
 	private Long id;
+	@NotNull
 	private Date data;
+	@NotNull
 	private String ip;
+	@NotNull
 	private String request;
+	@NotNull
 	private String status;
+	@NotNull
 	private String useragent;
 
 

@@ -117,6 +117,7 @@ public class LogService {
 
 	public List<Log> search(String dataIn, String dataFim, String ip) throws ParseException {
 
+		// SQL DE REFERÊNCIA: select * from log where data between '2018-01-01 02:00:00' and '2019-01-01 02:00:00' and '192.168.234.82';
 		TypedQuery<Log> query = em.createQuery("select l from Log l where data between :data and :data1 and ip = :ip",Log.class);
 	
 		DateTimeFormatter format = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
