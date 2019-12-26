@@ -9,9 +9,12 @@ import javax.persistence.Id;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+
 @Entity
 @Table(name = "log_chibata")
 public class Log {
+
 
 	@Id
 //	@GeneratedValue(strategy = GenerationType.IDENTITY) for MySql
@@ -19,6 +22,7 @@ public class Log {
 	@GeneratedValue(strategy=GenerationType.SEQUENCE, generator = "id_Sequence")
     @SequenceGenerator(name = "id_Sequence", sequenceName = "ID_SEQ")
 	private Long id;
+	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd-MM-yyyy HH:mm:ss")
 	private Date data;
 	private String ip;
 	private String request;

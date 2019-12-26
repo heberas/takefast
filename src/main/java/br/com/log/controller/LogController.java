@@ -47,11 +47,13 @@ public class LogController {
 
 	@PostMapping("/create")
 	public ResponseEntity<Log> createLog(@RequestBody Log log) throws RoleInfoNotFoundException {
+		
 		return new ResponseEntity<Log>(logService.createLog(log), HttpStatus.OK);
 	}
 
 	@GetMapping("/retrieve")
 	public ResponseEntity<List<Log>> listando() {
+		
 		return new ResponseEntity<List<Log>>(logService.retrieveLog(), new HttpHeaders(), HttpStatus.OK);
 	}
 
@@ -74,6 +76,7 @@ public class LogController {
 
 	@GetMapping("/search")
 	public ResponseEntity<List<Log>> searching(String datai, String dataf, String ip) throws ParseException  {
+		
 		return new ResponseEntity<List<Log>>(logService.search(datai, dataf, ip), new HttpHeaders(), HttpStatus.OK);
 	}
 

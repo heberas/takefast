@@ -121,16 +121,24 @@ public class LogService {
 		TypedQuery<Log> query = em.createQuery("select l from Log l where data between :data and :data1 and ip = :ip",Log.class);
 	
 		DateTimeFormatter format = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-
+		
+		System.out.println("Formatador: " + format);
+		
 		LocalDateTime dataLocDtTmIn = LocalDateTime.parse(dataIn, format);
 		LocalDateTime dataLocDtTmFm = LocalDateTime.parse(dataFim, format);	
 		
+		System.out.println("LocalDate: " + dataLocDtTmIn);
+		
 		Date dataConvertDeLocDtTmIn = Date.from(dataLocDtTmIn.atZone(ZoneId.systemDefault()).toInstant());
 		Date dataConvertDeLocDtTmFm = Date.from(dataLocDtTmFm.atZone(ZoneId.systemDefault()).toInstant());
-				
+			
+		System.out.println("Date: " + dataConvertDeLocDtTmIn);
+		
 		query.setParameter("data", dataConvertDeLocDtTmIn);
 		query.setParameter("data1", dataConvertDeLocDtTmFm);
 		query.setParameter("ip", ip);
+		
+		System.out.println("Query: " + dataLocDtTmIn);
 		
 		return query.getResultList();
 	}
