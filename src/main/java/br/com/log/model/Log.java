@@ -12,15 +12,16 @@ import javax.persistence.Table;
 import com.fasterxml.jackson.annotation.JsonFormat;
 
 @Entity
-@Table(name = "log_chibata")
+@Table(name = "log")
 public class Log {
 
-
-	@Id
-//	@GeneratedValue(strategy = GenerationType.IDENTITY) for MySql
+//	@Id
+//	@GeneratedValue(strategy = GenerationType.IDENTITY)
+//	private Long id;
 	
-	@GeneratedValue(strategy=GenerationType.SEQUENCE, generator = "id_Sequence")
-    @SequenceGenerator(name = "id_Sequence", sequenceName = "ID_SEQ")
+	@Id
+	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "id_Sequence")
+	@SequenceGenerator(name = "id_Sequence", sequenceName = "ID_SEQ")
 	private Long id;
 	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd-MM-yyyy HH:mm:ss")
 	private Date data;
@@ -28,52 +29,39 @@ public class Log {
 	private String request;
 	private String status;
 	private String useragent;
-
-
 	public Long getId() {
 		return id;
 	}
-
 	public void setId(Long id) {
 		this.id = id;
 	}
-
 	public Date getData() {
 		return data;
 	}
-
-	public void setData(Date dataf) {
-		this.data = dataf;
+	public void setData(Date data) {
+		this.data = data;
 	}
-
 	public String getIp() {
 		return ip;
 	}
-
 	public void setIp(String ip) {
 		this.ip = ip;
 	}
-
 	public String getRequest() {
 		return request;
 	}
-
 	public void setRequest(String request) {
 		this.request = request;
 	}
-
 	public String getStatus() {
 		return status;
 	}
-
 	public void setStatus(String status) {
 		this.status = status;
 	}
-
 	public String getUseragent() {
 		return useragent;
 	}
-
 	public void setUseragent(String useragent) {
 		this.useragent = useragent;
 	}
