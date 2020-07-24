@@ -29,7 +29,7 @@ public class Log {
 	private String status;
 	private String useragent;
 	private String ambiente;
-	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd-MM-yyyy HH:mm:ss")
+	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd-MM-yyyy")
 	private Date data_criacao;
 	
 	
