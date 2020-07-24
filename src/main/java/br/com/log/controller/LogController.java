@@ -54,7 +54,6 @@ public class LogController {
 		Date todayDate = new Date();
 		cal.setTime(todayDate);
 		log.setData_criacao(todayDate);
-		System.out.println(todayDate);
 
 		return new ResponseEntity<Log>(logService.createLog(log), HttpStatus.OK);
 	}
@@ -74,7 +73,6 @@ public class LogController {
 		Date todayDate = new Date();
 		cal.setTime(todayDate);
 		log.setData_criacao(todayDate);
-		System.out.println(todayDate);
 
 		logService.updateLogById(id, log);
 
