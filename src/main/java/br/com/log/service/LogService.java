@@ -34,7 +34,7 @@ public class LogService {
 	@Autowired
 	private EntityManager em;
 
-	public void importFile(MultipartFile uploadfile) throws IOException {	
+	public void importFile(MultipartFile uploadfile) throws IOException {
 
 		System.out.println(uploadfile);
 
@@ -48,9 +48,9 @@ public class LogService {
 			System.out.println(lin);
 			Log log = new Log();
 
-//			DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSS");
-			DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSSz");
-			
+		//	DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSSz");
+			DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+
 			LocalDate localDate = LocalDate.parse(columns[0], formatter);
 
 			log.setData(Date.from(localDate.atStartOfDay(ZoneId.systemDefault()).toInstant()));
@@ -100,6 +100,7 @@ public class LogService {
 		} else {
 			throw new RoleInfoNotFoundException("No exist for given id");
 		}
+
 	}
 
 	public void deleteLogById(Long id) throws RoleInfoNotFoundException {
@@ -117,29 +118,31 @@ public class LogService {
 
 	public List<Log> search(String dataIn, String dataFim, String ip) throws ParseException {
 
-		// SQL DE REFERÊNCIA: select * from log where data between '2018-01-01 02:00:00' and '2019-01-01 02:00:00' and '192.168.234.82';
-		TypedQuery<Log> query = em.createQuery("select l from Log l where data between :data and :data1 and ip = :ip",Log.class);
-	
-		DateTimeFormatter format = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-		
+		// SQL DE REFERÊNCIA: select * from log where data between '2018-01-01 02:00:00'
+		// and '2019-01-01 02:00:00' and '192.168.234.82';
+		TypedQuery<Log> query = em.createQuery("select l from Log l where data between :data and :data1 and ip = :ip",
+				Log.class);
+
+		DateTimeFormatter format = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+
 		System.out.println("Formatador: " + format);
-		
+
 		LocalDateTime dataLocDtTmIn = LocalDateTime.parse(dataIn, format);
-		LocalDateTime dataLocDtTmFm = LocalDateTime.parse(dataFim, format);	
-		
+		LocalDateTime dataLocDtTmFm = LocalDateTime.parse(dataFim, format);
+
 		System.out.println("LocalDate: " + dataLocDtTmIn);
-		
+
 		Date dataConvertDeLocDtTmIn = Date.from(dataLocDtTmIn.atZone(ZoneId.systemDefault()).toInstant());
 		Date dataConvertDeLocDtTmFm = Date.from(dataLocDtTmFm.atZone(ZoneId.systemDefault()).toInstant());
-			
+
 		System.out.println("Date: " + dataConvertDeLocDtTmIn);
-		
+
 		query.setParameter("data", dataConvertDeLocDtTmIn);
 		query.setParameter("data1", dataConvertDeLocDtTmFm);
 		query.setParameter("ip", ip);
-		
+
 		System.out.println("Query: " + dataLocDtTmIn);
-		
+
 		return query.getResultList();
 	}
 }

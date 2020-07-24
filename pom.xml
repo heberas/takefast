@@ -10,7 +10,7 @@
 		<version>2.1.7.RELEASE</version>
 		<relativePath /> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>br.com.teste</groupId>
+	<groupId>br.com.log</groupId>
 	<artifactId>log</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>log</name>
