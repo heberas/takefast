@@ -2,6 +2,8 @@ package br.com.log.controller;
 
 import java.io.IOException;
 import java.text.ParseException;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 
 import javax.management.relation.RoleInfoNotFoundException;
@@ -47,20 +49,33 @@ public class LogController {
 
 	@PostMapping("/create")
 	public ResponseEntity<Log> createLog(@RequestBody Log log) throws RoleInfoNotFoundException {
-		
+
+		Calendar cal = Calendar.getInstance();
+		Date todayDate = new Date();
+		cal.setTime(todayDate);
+		log.setData_criacao(todayDate);
+		System.out.println(todayDate);
+
 		return new ResponseEntity<Log>(logService.createLog(log), HttpStatus.OK);
 	}
 
 	@GetMapping("/retrieve")
 	public ResponseEntity<List<Log>> listando() {
-		
+
 		return new ResponseEntity<List<Log>>(logService.retrieveLog(), new HttpHeaders(), HttpStatus.OK);
+
 	}
 
 	@PutMapping("/update/{id}")
 	public ResponseEntity<HttpStatus> updateLog(@PathVariable("id") long id, @RequestBody Log log)
 			throws RoleInfoNotFoundException {
-		
+
+		Calendar cal = Calendar.getInstance();
+		Date todayDate = new Date();
+		cal.setTime(todayDate);
+		log.setData_criacao(todayDate);
+		System.out.println(todayDate);
+
 		logService.updateLogById(id, log);
 
 		return new ResponseEntity<HttpStatus>(HttpStatus.OK);
@@ -75,8 +90,8 @@ public class LogController {
 	}
 
 	@GetMapping("/search")
-	public ResponseEntity<List<Log>> searching(String datai, String dataf, String ip) throws ParseException  {
-		
+	public ResponseEntity<List<Log>> searching(String datai, String dataf, String ip) throws ParseException {
+
 		return new ResponseEntity<List<Log>>(logService.search(datai, dataf, ip), new HttpHeaders(), HttpStatus.OK);
 	}
 
