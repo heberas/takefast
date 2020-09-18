@@ -13,7 +13,6 @@ import java.util.Optional;
 
 import javax.management.relation.RoleInfoNotFoundException;
 import javax.persistence.EntityManager;
-import javax.persistence.TypedQuery;
 
 import org.apache.commons.io.IOUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -48,7 +47,8 @@ public class LogService {
 			System.out.println(lin);
 			Log log = new Log();
 
-		//	DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSSz");
+			// DateTimeFormatter formatter =
+			// DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSSz");
 			DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
 
 			LocalDate localDate = LocalDate.parse(columns[0], formatter);
@@ -118,31 +118,28 @@ public class LogService {
 
 	public List<Log> search(String dataIn, String dataFim, String ip) throws ParseException {
 
-		// SQL DE REFERÊNCIA: select * from log where data between '2018-01-01 02:00:00'
-		// and '2019-01-01 02:00:00' and '192.168.234.82';
-		TypedQuery<Log> query = em.createQuery("select l from Log l where data between :data and :data1 and ip = :ip",
-				Log.class);
-
 		DateTimeFormatter format = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
-
-		System.out.println("Formatador: " + format);
 
 		LocalDateTime dataLocDtTmIn = LocalDateTime.parse(dataIn, format);
 		LocalDateTime dataLocDtTmFm = LocalDateTime.parse(dataFim, format);
 
-		System.out.println("LocalDate: " + dataLocDtTmIn);
-
 		Date dataConvertDeLocDtTmIn = Date.from(dataLocDtTmIn.atZone(ZoneId.systemDefault()).toInstant());
 		Date dataConvertDeLocDtTmFm = Date.from(dataLocDtTmFm.atZone(ZoneId.systemDefault()).toInstant());
 
-		System.out.println("Date: " + dataConvertDeLocDtTmIn);
+		// SQL DE REFERÊNCIA: select * from log l where l.data between '01-01-2019' and '01-01-2021' and l.ip = '10.10.10.1';
+		
+	// Primeira forma de fazer:
+		
+	//	TypedQuery<Log> query = em.
+	//	createQuery("select l from Log l where data between :data and :data1 and ip = :ip", Log.class);
+		
+	//	query.setParameter("data", dataConvertDeLocDtTmIn);
+	//    query.setParameter("data1", dataConvertDeLocDtTmFm);
+	//	query.setParameter("ip", ip);
 
-		query.setParameter("data", dataConvertDeLocDtTmIn);
-		query.setParameter("data1", dataConvertDeLocDtTmFm);
-		query.setParameter("ip", ip);
-
-		System.out.println("Query: " + dataLocDtTmIn);
-
-		return query.getResultList();
+	//	return query.getResultList();
+		return logRepository.findByDataBetweenAndIpForJPQL(dataConvertDeLocDtTmIn, dataConvertDeLocDtTmFm, ip);
+		//return logRepository.findByDataBetweenAndIpForNativeQuery(dataConvertDeLocDtTmIn, dataConvertDeLocDtTmFm, ip);
+	//	return logRepository.findByDataBetweenAndIpOrderByDataDesc(dataConvertDeLocDtTmIn, dataConvertDeLocDtTmFm, ip);
 	}
 }
