@@ -32,7 +32,7 @@ public class Log {
 	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd-MM-yyyy")
 	private Date data_criacao;
 	
-	
+
 	public Date getData_criacao() {
 		return data_criacao;
 	}
