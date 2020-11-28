@@ -11,9 +11,15 @@ import br.com.log.model.Log;
 public interface LogRepository extends JpaRepository<Log, Long> {
 
 	//UsandoJPQL
-	@Query("select l from Log l where data between :dataConvertDeLocDtTmIn and :dataConvertDeLocDtTmFm and ip = :ip"
-		+ " order by data desc")
-	List<Log> findByDataBetweenAndIpForJPQL(Date dataConvertDeLocDtTmIn, Date dataConvertDeLocDtTmFm, String ip);
+	//@Query("select l from Log l where data between :dataConvertDeLocDtTmIn and :dataConvertDeLocDtTmFm and ip = :ip"
+	//	+ " order by data desc")
+	List<Log> findByDataBetweenAndIpOrderByDataCriacaoDesc(Date dataConvertDeLocDtTmIn, Date dataConvertDeLocDtTmFm, String ip);
+	
+	//UsandoJPQL
+	//@Query("select l from Log l where l.ip = :ip")
+	//UsandoNativeQuery
+	//@Query(value = "select * from log where ip = :ip", nativeQuery = true)
+	Log findFirstByIp(String ip);
 
 	//UsandoNativeQuery
 	@Query(value = "select * from log l where l.data between :dataConvertDeLocDtTmIn and "
@@ -21,5 +27,8 @@ public interface LogRepository extends JpaRepository<Log, Long> {
 	List<Log> findByDataBetweenAndIpForNativeQuery(Date dataConvertDeLocDtTmIn, Date dataConvertDeLocDtTmFm, String ip);
 	
 	//UsandoKeyWords(Palavra-chave)
-    List<Log> findByDataBetweenAndIpOrderByDataDesc(Date dataConvertDeLocDtTmIn, Date dataConvertDeLocDtTmFm, String ip);
+    List<Log> findByDataBetweenAndIpOrderByDataAsc(Date dataConvertDeLocDtTmIn, Date dataConvertDeLocDtTmFm, String ip);
+    
+	Log findFirstByIpAndAmbiente(String ip, String ambiente);
+	
 }

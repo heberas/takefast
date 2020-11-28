@@ -15,17 +15,23 @@ import javax.management.relation.RoleInfoNotFoundException;
 import javax.persistence.EntityManager;
 
 import org.apache.commons.io.IOUtils;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.github.dozermapper.core.DozerBeanMapperBuilder;
+import com.google.gson.Gson;
 
 import br.com.log.model.Log;
 import br.com.log.repository.LogRepository;
+import ch.qos.logback.classic.Logger;
 
 @Service
 public class LogService {
+
+	private static Logger logger = (Logger) LoggerFactory.getLogger(LogService.class);
 
 	@Autowired
 	private LogRepository logRepository;
@@ -95,6 +101,8 @@ public class LogService {
 			log.setStatus(log.getStatus());
 			log.setUseragent(log.getUseragent());
 
+			logger.info("log" + log.getRequest());
+
 			logRepository.save(log);
 
 		} else {
@@ -126,20 +134,55 @@ public class LogService {
 		Date dataConvertDeLocDtTmIn = Date.from(dataLocDtTmIn.atZone(ZoneId.systemDefault()).toInstant());
 		Date dataConvertDeLocDtTmFm = Date.from(dataLocDtTmFm.atZone(ZoneId.systemDefault()).toInstant());
 
-		// SQL DE REFERÊNCIA: select * from log l where l.data between '01-01-2019' and '01-01-2021' and l.ip = '10.10.10.1';
-		
-	// Primeira forma de fazer:
-		
-	//	TypedQuery<Log> query = em.
-	//	createQuery("select l from Log l where data between :data and :data1 and ip = :ip", Log.class);
-		
-	//	query.setParameter("data", dataConvertDeLocDtTmIn);
-	//    query.setParameter("data1", dataConvertDeLocDtTmFm);
-	//	query.setParameter("ip", ip);
+		// SQL DE REFERÊNCIA: select * from log l where l.data between '01-01-2019' and
+		// '01-01-2021' and l.ip = '10.10.10.1';
 
-	//	return query.getResultList();
-		return logRepository.findByDataBetweenAndIpForJPQL(dataConvertDeLocDtTmIn, dataConvertDeLocDtTmFm, ip);
-		//return logRepository.findByDataBetweenAndIpForNativeQuery(dataConvertDeLocDtTmIn, dataConvertDeLocDtTmFm, ip);
-	//	return logRepository.findByDataBetweenAndIpOrderByDataDesc(dataConvertDeLocDtTmIn, dataConvertDeLocDtTmFm, ip);
+		// Primeira forma de fazer:
+
+		// TypedQuery<Log> query = em.
+		// createQuery("select l from Log l where data between :data and :data1 and ip =
+		// :ip", Log.class);
+
+		// query.setParameter("data", dataConvertDeLocDtTmIn);
+		// query.setParameter("data1", dataConvertDeLocDtTmFm);
+		// query.setParameter("ip", ip);
+
+		// return query.getResultList();
+		return logRepository.findByDataBetweenAndIpOrderByDataCriacaoDesc(dataConvertDeLocDtTmIn, dataConvertDeLocDtTmFm, ip);
+		// return
+		// logRepository.findByDataBetweenAndIpForNativeQuery(dataConvertDeLocDtTmIn,
+		// dataConvertDeLocDtTmFm, ip);
+		// return
+		// logRepository.findByDataBetweenAndIpOrderByDataDesc(dataConvertDeLocDtTmIn,
+		// dataConvertDeLocDtTmFm, ip);
+	}
+
+	public Log searchIP(String ip) throws ParseException {
+		logger.info("m=searchIP ip= " + ip);
+
+		Log findByIp = logRepository.findFirstByIp(ip);
+		Date dataByIpSearch = findByIp.getData();
+
+		System.out.println("Data do IP pesquisado: " + dataByIpSearch);
+
+		return logRepository.findFirstByIp(ip);
+	}
+
+	public String detail(String ip, String ambiente) throws ParseException {
+		String ipMocado = "172.30.10.61";
+		String ambienteMocado = "hml";
+		
+		Gson gson = new Gson();
+		Log log = logRepository.findFirstByIpAndAmbiente(ipMocado, ambienteMocado);
+		
+		log.getUseragent();
+		log.setRequest("testeMocado");
+		
+		//System.out.println(retornar);
+		String ret = "ret";
+		
+		//String json = gson.toJson(retornar);
+		//return gson.toJson(json);
+		return gson.toJson(log.getUseragent());
 	}
 }

@@ -2,6 +2,7 @@ package br.com.log.model;
 
 import java.util.Date;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
@@ -30,26 +31,22 @@ public class Log {
 	private String useragent;
 	private String ambiente;
 	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd-MM-yyyy")
-	private Date data_criacao;
-	
+	@Column(name = "data_criacao", nullable = false)
+	private Date dataCriacao;
+	//private String uuid = UUID.randomUUID().toString();
 
-	public Date getData_criacao() {
-		return data_criacao;
-	}
-	public void setData_criacao(Date data_criacao) {
-		this.data_criacao = data_criacao;
-	}
+	
 	public String getAmbiente() {
 		return ambiente;
 	}
+	public Date getDataCriacao() {
+		return dataCriacao;
+	}
+	public void setDataCriacao(Date dataCriacao) {
+		this.dataCriacao = dataCriacao;
+	}
 	public void setAmbiente(String ambiente) {
 		this.ambiente = ambiente;
-	}
-	public Long getId() {
-		return id;
-	}
-	public void setId(Long id) {
-		this.id = id;
 	}
 	public Date getData() {
 		return data;
@@ -81,4 +78,10 @@ public class Log {
 	public void setUseragent(String useragent) {
 		this.useragent = useragent;
 	}
+//	public String getUuid() {
+//		return uuid;
+//	}
+//	public void setUuid(String uuid) {
+//		this.uuid = uuid;
+//	}
 }
