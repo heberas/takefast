@@ -1,4 +1,4 @@
-package br.com.log;
+package br.com.takeFast;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ExceptionHandler;

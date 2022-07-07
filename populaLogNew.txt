@@ -1,3 +1,0 @@
-24-07-2019 09:30:00|10.10.10.1|"GET / HTTP/1.1"|200|"swcd (unknown version) CFNetwork/808.2.16 Darwin/15.6.0"|hml
-24-07-2020 10:30:00|192.168.234.82|"GET / HTTP/1.1"|200|"swcd (unknown version) CFNetwork/808.2.16 Darwin/15.6.0"|hml
-24-07-2021 11:30:00|192.168.234.82|"GET / HTTP/1.1"|200|"swcd (unknown version) CFNetwork/808.2.16 Darwin/15.6.0"|prod

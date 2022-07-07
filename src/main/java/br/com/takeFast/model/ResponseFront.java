@@ -1,4 +1,4 @@
-package br.com.log.model;
+package br.com.takeFast.model;
 
 public class ResponseFront {
 	private String atributteOne;
