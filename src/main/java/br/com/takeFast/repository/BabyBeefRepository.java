@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 public interface BabyBeefRepository extends JpaRepository<BabyBeef, Long> {
@@ -23,5 +24,5 @@ public interface BabyBeefRepository extends JpaRepository<BabyBeef, Long> {
     @Transactional
     @Modifying
     @Query(value = "update petisco_baby_beef set value = :value where id = :id", nativeQuery = true)
-    void updateValueById(Double value, Long id);
+    void updateValueById(BigDecimal value, Long id);
 }

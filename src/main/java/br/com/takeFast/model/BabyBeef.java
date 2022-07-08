@@ -3,6 +3,7 @@ package br.com.takeFast.model;
 import com.fasterxml.jackson.annotation.JsonFormat;
 
 import javax.persistence.*;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 
@@ -19,7 +20,7 @@ public class BabyBeef {
     @Column(name = "name", nullable = false)
     private String name;
     @Column(name = "value", nullable = false)
-    private Double value;
+    private BigDecimal value;
     @Column(name = "disponibility", nullable = false)
     private Boolean disponibility;
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd/MM/yyyy HH:mm:ss")
@@ -42,11 +43,11 @@ public class BabyBeef {
         this.name = name;
     }
 
-    public Double getValue() {
+    public BigDecimal getValue() {
         return value;
     }
 
-    public void setValue(Double value) {
+    public void setValue(BigDecimal value) {
         this.value = value;
     }
 

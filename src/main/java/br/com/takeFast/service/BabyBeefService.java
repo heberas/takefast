@@ -12,6 +12,8 @@ import org.springframework.stereotype.Service;
 
 import javax.management.relation.RoleInfoNotFoundException;
 import javax.persistence.EntityManager;
+import java.math.BigDecimal;
+import java.math.MathContext;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -99,7 +101,7 @@ public class BabyBeefService {
                 logger.info("Nome de item nao encontrado, portanto id nulo");
                 return HttpStatus.NOT_FOUND;
             }
-            babyBeefRepository.updateValueById(value, id);
+            babyBeefRepository.updateValueById(new BigDecimal(value, MathContext.DECIMAL64), id);
         } catch (IncorrectResultSizeDataAccessException ex) {
             logger.info("Existe duplicidade de nome de item, portanto existem dois ou mais id");
             throw ex;
