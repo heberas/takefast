@@ -6,11 +6,15 @@ import ch.qos.logback.classic.Logger;
 import com.github.dozermapper.core.DozerBeanMapperBuilder;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.IncorrectResultSizeDataAccessException;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.HttpClientErrorException;
 
 import javax.management.relation.RoleInfoNotFoundException;
 import javax.persistence.EntityManager;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -70,6 +74,28 @@ public class BabyBeefService {
         });
         return list;
     }
+
+    public HttpStatus updatePetiscoBabyBeefPartner(String name, Boolean disponibility) throws RoleInfoNotFoundException {
+        try {
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+            LocalDateTime update_disponibility = LocalDateTime.parse(LocalDateTime.now().format(formatter), formatter);
+
+            Long id = babyBeefRepository.findByIdWhereName(name.replace(" ", "+"));
+            if (id == null) {
+                logger.info("Nome de item nao encontrado, portanto id nulo");
+                return HttpStatus.NOT_FOUND;
+            }
+            babyBeefRepository.updateDisponibilityById(disponibility, id, update_disponibility);
+        } catch (IncorrectResultSizeDataAccessException ex) {
+            logger.info("Existe duplicidade de nome de item, portanto existem dois ou mais id");
+            throw ex;
+        } catch (HttpClientErrorException.NotFound ex) {
+            logger.info("Nome de item nao encontrado, portanto id nao existe");
+            throw ex;
+        }
+        return HttpStatus.OK;
+    }
+
 
     public static List<BabyBeef> toListTakeFast(List<BabyBeef> lista) {
         List<BabyBeef> list = new ArrayList<>();
