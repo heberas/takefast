@@ -9,7 +9,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.IncorrectResultSizeDataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.HttpClientErrorException;
 
 import javax.management.relation.RoleInfoNotFoundException;
 import javax.persistence.EntityManager;
@@ -88,9 +87,6 @@ public class BabyBeefService {
             babyBeefRepository.updateDisponibilityById(disponibility, id, update_disponibility);
         } catch (IncorrectResultSizeDataAccessException ex) {
             logger.info("Existe duplicidade de nome de item, portanto existem dois ou mais id");
-            throw ex;
-        } catch (HttpClientErrorException.NotFound ex) {
-            logger.info("Nome de item nao encontrado, portanto id nao existe");
             throw ex;
         }
         return HttpStatus.OK;
