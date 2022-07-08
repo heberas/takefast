@@ -33,7 +33,7 @@ public class PetiscoBabyBeefController {
 
     private final Logger logger = LoggerFactory.getLogger(PetiscoBabyBeefController.class);
 
-    @ApiOperation(value = "Creating petiscoPartner")
+    @ApiOperation(value = "Creating petisco for TakeFast")
     @PostMapping("/create/petiscoPartner")
     public ResponseEntity<BabyBeef> createPetiscoBabyBeef(@RequestBody BabyBeef babyBeef) throws RoleInfoNotFoundException {
 
