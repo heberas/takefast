@@ -18,6 +18,11 @@ curl --location --request GET 'http://localhost:8080/takeFast/petiscoBabyBeef' \
 curl --location --request PUT 'http://localhost:8080/takeFast/update/disponibility/petiscoBabyBeef?name=Rolinho De Goiaba&disponibility=true' \
 --header 'Content-Type: application/json'
 
+curl --location --request PUT 'http://localhost:8080/takeFast/update/value/petiscoBabyBeef?value=8.50&name=Rolinho De Goiaba' \
+--header 'Content-Type: application/json'
+
+
+
 
 
 
