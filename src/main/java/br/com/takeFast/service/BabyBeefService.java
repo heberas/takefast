@@ -10,10 +10,10 @@ import org.springframework.dao.IncorrectResultSizeDataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
-import javax.management.relation.RoleInfoNotFoundException;
 import javax.persistence.EntityManager;
 import java.math.BigDecimal;
 import java.math.MathContext;
+import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -47,7 +47,7 @@ public class BabyBeefService {
         List<BabyBeef> list = new ArrayList<>();
         response.forEach(l -> {
             BabyBeef babyBeef = new BabyBeef();
-            babyBeef.setValue(l.getValue());
+            babyBeef.setValue(toRoundCurrency(l.getValue()));
             babyBeef.setCreated(l.getCreated());
             babyBeef.setDisponibility(l.getDisponibility());
             babyBeef.setName(l.getName().replace("+", " "));
@@ -65,7 +65,7 @@ public class BabyBeefService {
         List<BabyBeef> list = new ArrayList<>();
         response.forEach(l -> {
             BabyBeef babyBeef = new BabyBeef();
-            babyBeef.setValue(l.getValue());
+            babyBeef.setValue(toRoundCurrency(l.getValue()));
             babyBeef.setCreated(l.getCreated());
             babyBeef.setDisponibility(l.getDisponibility());
             babyBeef.setName(l.getName().replace("+", " "));
@@ -101,15 +101,13 @@ public class BabyBeefService {
                 logger.info("Nome de item nao encontrado, portanto id nulo");
                 return HttpStatus.NOT_FOUND;
             }
-            babyBeefRepository.updateValueById(new BigDecimal(value, MathContext.DECIMAL64), id);
+            babyBeefRepository.updateValueById(toRoundCurrency(new BigDecimal(value, MathContext.DECIMAL64)), id);
         } catch (IncorrectResultSizeDataAccessException ex) {
             logger.info("Existe duplicidade de nome de item, portanto existem dois ou mais id");
             throw ex;
         }
         return HttpStatus.OK;
     }
-
-
 
     public static List<BabyBeef> toListTakeFast(List<BabyBeef> lista) {
         List<BabyBeef> list = new ArrayList<>();
@@ -118,5 +116,9 @@ public class BabyBeefService {
             list.add(babyBeef);
         });
         return list;
+    }
+
+    public static BigDecimal toRoundCurrency(BigDecimal value) {
+        return value.setScale(2, RoundingMode.HALF_EVEN);
     }
 }
