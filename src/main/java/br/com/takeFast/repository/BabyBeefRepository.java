@@ -15,7 +15,6 @@ public interface BabyBeefRepository extends JpaRepository<BabyBeef, Long> {
     @Query(value = "select id from petisco_baby_beef p where p.name = :name", nativeQuery = true)
     Long findByIdWhereName(String name);
 
-    // UsandoNativeQuery
     @Transactional
     @Modifying
     @Query(value = "update petisco_baby_beef set disponibility = :disponibility, update_disponibility = :update_disponibility where id = :id", nativeQuery = true)
