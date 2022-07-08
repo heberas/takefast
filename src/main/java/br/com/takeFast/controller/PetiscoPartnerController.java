@@ -1,6 +1,6 @@
 package br.com.takeFast.controller;
 
-import br.com.takeFast.model.TakeFast;
+import br.com.takeFast.model.PetiscoPartner;
 import br.com.takeFast.service.TakeFastService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -24,26 +24,26 @@ import java.util.List;
         @ApiResponse(code = 404, message = "Not Found"), @ApiResponse(code = 500, message = "Internal Server Error")})
 @RequestMapping("/takeFast")
 @Api(value = "API TAKE FAST")
-public class TakeFastController {
+public class PetiscoPartnerController {
 
     @Autowired
     private TakeFastService takeFastService;
 
     com.google.gson.Gson Gson;
 
-    private final Logger logger = LoggerFactory.getLogger(TakeFastController.class);
+    private final Logger logger = LoggerFactory.getLogger(PetiscoPartnerController.class);
 
     @ApiOperation(value = "Creating petiscoPartner")
     @PostMapping("/create/petiscoPartner")
-    public ResponseEntity<TakeFast> createPetiscoPartner(@RequestBody TakeFast takeFast) throws RoleInfoNotFoundException {
+    public ResponseEntity<PetiscoPartner> createPetiscoPartner(@RequestBody PetiscoPartner petiscoPartner) throws RoleInfoNotFoundException {
 
-        return new ResponseEntity<TakeFast>(takeFastService.createPetiscoPartner(takeFast), HttpStatus.OK);
+        return new ResponseEntity<PetiscoPartner>(takeFastService.createPetiscoPartner(petiscoPartner), HttpStatus.OK);
     }
 
     @ApiOperation(value = "Getting petiscoPartner")
     @GetMapping("/retrieve/petiscoPartner")
-    public ResponseEntity<List<TakeFast>> retrievePetiscoPartner() {
+    public ResponseEntity<List<PetiscoPartner>> retrievePetiscoPartner() {
 
-        return new ResponseEntity<List<TakeFast>>(takeFastService.retrievePetiscoPartner(), new HttpHeaders(), HttpStatus.OK);
+        return new ResponseEntity<List<PetiscoPartner>>(takeFastService.retrievePetiscoPartner(), new HttpHeaders(), HttpStatus.OK);
     }
 }

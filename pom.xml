@@ -8,10 +8,10 @@
 		<version>2.3.3.RELEASE</version>
 		<relativePath /> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>br.com.takeFast</groupId>
-	<artifactId>takeFast</artifactId>
+	<groupId>br.com.petiscoPartner</groupId>
+	<artifactId>petiscoPartner</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>takeFast</name>
+	<name>petiscoPartner</name>
 	<description>Demo project for Spring Boot</description>
 
 	<properties>

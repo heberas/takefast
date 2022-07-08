@@ -1,7 +1,7 @@
 package br.com.takeFast.service;
 
-import br.com.takeFast.model.TakeFast;
-import br.com.takeFast.repository.TakeFastRepository;
+import br.com.takeFast.model.PetiscoPartner;
+import br.com.takeFast.repository.PetiscoPartnerRepository;
 import ch.qos.logback.classic.Logger;
 import com.github.dozermapper.core.DozerBeanMapperBuilder;
 import org.slf4j.LoggerFactory;
@@ -21,43 +21,43 @@ public class TakeFastService {
     private static Logger logger = (Logger) LoggerFactory.getLogger(TakeFastService.class);
 
     @Autowired
-    private TakeFastRepository takeFastRepository;
+    private PetiscoPartnerRepository petiscoPartnerRepository;
 
     @Autowired
     private EntityManager em;
 
-    public TakeFast createPetiscoPartner(TakeFast takeFast) throws RoleInfoNotFoundException {
+    public PetiscoPartner createPetiscoPartner(PetiscoPartner petiscoPartner) throws RoleInfoNotFoundException {
 
-        takeFast.setCreated(LocalDateTime.now());
-        takeFast.setDisponibility(false);
-        takeFast.setUpdateDisponibility(LocalDateTime.now());
+        petiscoPartner.setCreated(LocalDateTime.now());
+        petiscoPartner.setDisponibility(false);
+        petiscoPartner.setUpdateDisponibility(LocalDateTime.now());
 
-        return takeFastRepository.save(DozerBeanMapperBuilder.buildDefault().map(takeFast, TakeFast.class));
+        return petiscoPartnerRepository.save(DozerBeanMapperBuilder.buildDefault().map(petiscoPartner, PetiscoPartner.class));
     }
 
-    public List<TakeFast> retrievePetiscoPartner() {
+    public List<PetiscoPartner> retrievePetiscoPartner() {
 
-        List<TakeFast> response = takeFastRepository.findAll().stream().filter(t -> t.getDisponibility().equals(true)).collect(Collectors.toList());
+        List<PetiscoPartner> response = petiscoPartnerRepository.findAll().stream().filter(t -> t.getDisponibility().equals(true)).collect(Collectors.toList());
 
-        List<TakeFast> list = new ArrayList<>();
+        List<PetiscoPartner> list = new ArrayList<>();
         response.forEach(l -> {
-            TakeFast takeFast = new TakeFast();
-            takeFast.setValue(l.getValue());
-            takeFast.setCreated(l.getCreated());
-            takeFast.setDisponibility(l.getDisponibility());
-            takeFast.setName(l.getName().replace("+", " "));
-            takeFast.setUpdateDisponibility(l.getUpdateDisponibility());
-            list.add(takeFast);
+            PetiscoPartner petiscoPartner = new PetiscoPartner();
+            petiscoPartner.setValue(l.getValue());
+            petiscoPartner.setCreated(l.getCreated());
+            petiscoPartner.setDisponibility(l.getDisponibility());
+            petiscoPartner.setName(l.getName().replace("+", " "));
+            petiscoPartner.setUpdateDisponibility(l.getUpdateDisponibility());
+            list.add(petiscoPartner);
 
         });
         return list;
     }
 
-    public static List<TakeFast> toListTakeFast(List<TakeFast> lista) {
-        List<TakeFast> list = new ArrayList<>();
+    public static List<PetiscoPartner> toListTakeFast(List<PetiscoPartner> lista) {
+        List<PetiscoPartner> list = new ArrayList<>();
         lista.forEach(l -> {
-            TakeFast takeFast = new TakeFast();
-            list.add(takeFast);
+            PetiscoPartner petiscoPartner = new PetiscoPartner();
+            list.add(petiscoPartner);
         });
         return list;
     }
