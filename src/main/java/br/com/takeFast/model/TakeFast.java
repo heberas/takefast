@@ -26,14 +26,6 @@ public class TakeFast {
     @Column(name = "update_disponibility", nullable = false)
     private LocalDateTime updateDisponibility;
 
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
     public LocalDateTime getCreated() {
         return created;
     }
