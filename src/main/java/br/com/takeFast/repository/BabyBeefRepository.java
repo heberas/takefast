@@ -4,7 +4,6 @@ import br.com.takeFast.model.BabyBeef;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
-import org.springframework.http.HttpStatus;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
@@ -20,4 +19,9 @@ public interface BabyBeefRepository extends JpaRepository<BabyBeef, Long> {
     @Modifying
     @Query(value = "update petisco_baby_beef set disponibility = :disponibility, update_disponibility = :update_disponibility where id = :id", nativeQuery = true)
     void updateDisponibilityById(Boolean disponibility, Long id, LocalDateTime update_disponibility);
+
+    @Transactional
+    @Modifying
+    @Query(value = "update petisco_baby_beef set value = :value where id = :id", nativeQuery = true)
+    void updateValueById(Double value, Long id);
 }

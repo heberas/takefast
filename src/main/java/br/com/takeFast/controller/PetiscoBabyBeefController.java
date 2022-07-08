@@ -54,10 +54,17 @@ public class PetiscoBabyBeefController {
         return new ResponseEntity<List<BabyBeef>>(babyBeefService.retrievePetiscoBabyBeefPartner(), new HttpHeaders(), HttpStatus.OK);
     }
 
-    @ApiOperation(value = "Updating petisco for Partner")
+    @ApiOperation(value = "Updating disponibility of petisco for Partner")
     @PutMapping("/update/disponibility/petiscoBabyBeef")
-    public ResponseEntity<HttpStatus> updatePetiscoBabyBeefPartner(@RequestParam(required = true) String name, @RequestParam(required = true) Boolean disponibility) throws RoleInfoNotFoundException {
+    public ResponseEntity<HttpStatus> updateDisponibilityPetiscoBabyBeef(@RequestParam(required = true) String name, @RequestParam(required = true) Boolean disponibility) throws RoleInfoNotFoundException {
 
-        return new ResponseEntity<HttpStatus>(babyBeefService.updatePetiscoBabyBeefPartner(name, disponibility), new HttpHeaders(), HttpStatus.OK);
+        return new ResponseEntity<HttpStatus>(babyBeefService.updateDisponibilityPetiscoBabyBeef(name, disponibility), new HttpHeaders(), HttpStatus.OK);
+    }
+
+    @ApiOperation(value = "Updating value of petisco for Partner")
+    @PutMapping("/update/value/petiscoBabyBeef")
+    public ResponseEntity<HttpStatus> updateValuePetiscoBabyBeef(@RequestParam(required = true) Double value, @RequestParam(required = true) String name) throws RoleInfoNotFoundException {
+
+        return new ResponseEntity<HttpStatus>(babyBeefService.updateValuePetiscoBabyBeef(value, name), new HttpHeaders(), HttpStatus.OK);
     }
 }

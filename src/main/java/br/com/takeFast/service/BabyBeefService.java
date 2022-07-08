@@ -29,7 +29,7 @@ public class BabyBeefService {
     @Autowired
     private EntityManager em;
 
-    public BabyBeef createPetiscoBabyBeef(BabyBeef babyBeef) throws RoleInfoNotFoundException {
+    public BabyBeef createPetiscoBabyBeef(BabyBeef babyBeef) {
 
         babyBeef.setCreated(LocalDateTime.now());
         babyBeef.setDisponibility(true);
@@ -74,7 +74,7 @@ public class BabyBeefService {
         return list;
     }
 
-    public HttpStatus updatePetiscoBabyBeefPartner(String name, Boolean disponibility) throws RoleInfoNotFoundException {
+    public HttpStatus updateDisponibilityPetiscoBabyBeef(String name, Boolean disponibility) {
         try {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
             LocalDateTime update_disponibility = LocalDateTime.parse(LocalDateTime.now().format(formatter), formatter);
@@ -91,6 +91,22 @@ public class BabyBeefService {
         }
         return HttpStatus.OK;
     }
+
+    public HttpStatus updateValuePetiscoBabyBeef(Double value, String name) {
+        try {
+            Long id = babyBeefRepository.findByIdWhereName(name.replace(" ", "+"));
+            if (id == null) {
+                logger.info("Nome de item nao encontrado, portanto id nulo");
+                return HttpStatus.NOT_FOUND;
+            }
+            babyBeefRepository.updateValueById(value, id);
+        } catch (IncorrectResultSizeDataAccessException ex) {
+            logger.info("Existe duplicidade de nome de item, portanto existem dois ou mais id");
+            throw ex;
+        }
+        return HttpStatus.OK;
+    }
+
 
 
     public static List<BabyBeef> toListTakeFast(List<BabyBeef> lista) {
