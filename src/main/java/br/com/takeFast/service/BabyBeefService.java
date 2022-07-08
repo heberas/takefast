@@ -26,7 +26,7 @@ public class BabyBeefService {
     @Autowired
     private EntityManager em;
 
-    public BabyBeef createPetiscoPartner(BabyBeef babyBeef) throws RoleInfoNotFoundException {
+    public BabyBeef createPetiscoBabyBeef(BabyBeef babyBeef) throws RoleInfoNotFoundException {
 
         babyBeef.setCreated(LocalDateTime.now());
         babyBeef.setDisponibility(true);
@@ -35,7 +35,7 @@ public class BabyBeefService {
         return babyBeefRepository.save(DozerBeanMapperBuilder.buildDefault().map(babyBeef, BabyBeef.class));
     }
 
-    public List<BabyBeef> retrievePetiscoPartnerClient() {
+    public List<BabyBeef> retrievePetiscoBabyBeefClient() {
 
         List<BabyBeef> response = babyBeefRepository.findAll().stream().filter(t -> t.getDisponibility().equals(true)).collect(Collectors.toList());
 
@@ -53,7 +53,7 @@ public class BabyBeefService {
         return list;
     }
 
-    public List<BabyBeef> retrievePetiscoPartnerPartner() {
+    public List<BabyBeef> retrievePetiscoBabyBeefPartner() {
 
         List<BabyBeef> response = babyBeefRepository.findAll();
 
