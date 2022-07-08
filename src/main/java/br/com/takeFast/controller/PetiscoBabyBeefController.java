@@ -1,7 +1,7 @@
 package br.com.takeFast.controller;
 
-import br.com.takeFast.model.PetiscoPartner;
-import br.com.takeFast.service.TakeFastService;
+import br.com.takeFast.model.BabyBeef;
+import br.com.takeFast.service.BabyBeefService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiResponse;
@@ -24,26 +24,33 @@ import java.util.List;
         @ApiResponse(code = 404, message = "Not Found"), @ApiResponse(code = 500, message = "Internal Server Error")})
 @RequestMapping("/takeFast")
 @Api(value = "API TAKE FAST")
-public class PetiscoPartnerController {
+public class PetiscoBabyBeefController {
 
     @Autowired
-    private TakeFastService takeFastService;
+    private BabyBeefService babyBeefService;
 
     com.google.gson.Gson Gson;
 
-    private final Logger logger = LoggerFactory.getLogger(PetiscoPartnerController.class);
+    private final Logger logger = LoggerFactory.getLogger(PetiscoBabyBeefController.class);
 
     @ApiOperation(value = "Creating petiscoPartner")
     @PostMapping("/create/petiscoPartner")
-    public ResponseEntity<PetiscoPartner> createPetiscoPartner(@RequestBody PetiscoPartner petiscoPartner) throws RoleInfoNotFoundException {
+    public ResponseEntity<BabyBeef> createPetiscoPartner(@RequestBody BabyBeef babyBeef) throws RoleInfoNotFoundException {
 
-        return new ResponseEntity<PetiscoPartner>(takeFastService.createPetiscoPartner(petiscoPartner), HttpStatus.OK);
+        return new ResponseEntity<BabyBeef>(babyBeefService.createPetiscoPartner(babyBeef), HttpStatus.OK);
     }
 
-    @ApiOperation(value = "Getting petiscoPartner")
-    @GetMapping("/retrieve/petiscoPartner")
-    public ResponseEntity<List<PetiscoPartner>> retrievePetiscoPartner() {
+    @ApiOperation(value = "Getting petisco for Client")
+    @GetMapping("/retrieve/petiscoBabyBeef")
+    public ResponseEntity<List<BabyBeef>> retrievePetiscoPartnerClient() {
 
-        return new ResponseEntity<List<PetiscoPartner>>(takeFastService.retrievePetiscoPartner(), new HttpHeaders(), HttpStatus.OK);
+        return new ResponseEntity<List<BabyBeef>>(babyBeefService.retrievePetiscoPartnerClient(), new HttpHeaders(), HttpStatus.OK);
+    }
+
+    @ApiOperation(value = "Getting petisco for Partner")
+    @GetMapping("/petiscoBabyBeef")
+    public ResponseEntity<List<BabyBeef>> retrievePetiscoPartnerPartner() {
+
+        return new ResponseEntity<List<BabyBeef>>(babyBeefService.retrievePetiscoPartnerPartner(), new HttpHeaders(), HttpStatus.OK);
     }
 }

@@ -7,8 +7,8 @@ import java.time.LocalDateTime;
 
 
 @Entity
-@Table(name = "petisco_partner")
-public class PetiscoPartner {
+@Table(name = "petisco_baby_beef")
+public class BabyBeef {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "id_Sequence")
