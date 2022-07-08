@@ -1,28 +1,37 @@
 Project TakeFast
 
 Banco de Dados: MYSQL
+-------------------
+create database take_fast;
+desc baby_beef;
+select * from baby_beef;
+select id, created, disponibility, name, specialty, update_disponibility, value from baby_beef where specialty = 'Principal';
+select id, created, disponibility, name, specialty, update_disponibility, value from baby_beef where specialty = 'Entrada';
+update baby_beef set disponibility = true where id = '1';
+delete from baby_beef where id = 1;
 
-curl --location --request POST 'http://localhost:8080/takeFast/create/petiscoPartner' \
+-------------------
+
+curl --location --request POST 'http://localhost:8080/takeFast/create/babyBeef' \
 --header 'Content-Type: application/json' \
 --data-raw '{
 "name": "Rolinho+De+Goiaba",
 "value": 5.88
 }'
 
-curl --location --request GET 'http://localhost:8080/takeFast/retrieve/petiscoBabyBeef' \
+curl --location --request GET 'http://localhost:8080/takeFast/retrieve/babyBeef' \
 --header 'Content-Type: application/json'
 
-curl --location --request GET 'http://localhost:8080/takeFast/petiscoBabyBeef' \
+curl --location --request GET 'http://localhost:8080/takeFast/babyBeef' \
 --header 'Content-Type: application/json'
 
-curl --location --request PUT 'http://localhost:8080/takeFast/update/disponibility/petiscoBabyBeef?name=Rolinho De Goiaba&disponibility=true' \
+curl --location --request PUT 'http://localhost:8080/takeFast/update/disponibility/babyBeef?name=Rolinho De Goiaba&disponibility=true' \
 --header 'Content-Type: application/json'
 
-curl --location --request PUT 'http://localhost:8080/takeFast/update/value/petiscoBabyBeef?value=8.50&name=Rolinho De Goiaba' \
+curl --location --request PUT 'http://localhost:8080/takeFast/update/value/babyBeef?value=8.50&name=Rolinho De Goiaba' \
 --header 'Content-Type: application/json'
 
-
-
+-------------------
 
 
 
