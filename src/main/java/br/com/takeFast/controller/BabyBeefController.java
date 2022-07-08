@@ -1,0 +1,70 @@
+package br.com.takeFast.controller;
+
+import br.com.takeFast.model.BabyBeef;
+import br.com.takeFast.service.BabyBeefService;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiResponse;
+import io.swagger.annotations.ApiResponses;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import javax.management.relation.RoleInfoNotFoundException;
+import java.util.List;
+
+
+@RestController
+@ApiResponses(value = {@ApiResponse(code = 200, message = "Success"), @ApiResponse(code = 201, message = "Created"),
+        @ApiResponse(code = 401, message = "Unauthorized"), @ApiResponse(code = 403, message = "Forbidden"),
+        @ApiResponse(code = 404, message = "Not Found"), @ApiResponse(code = 500, message = "Internal Server Error")})
+@RequestMapping("/takeFast")
+@Api(value = "API TAKE FAST")
+public class BabyBeefController {
+
+    @Autowired
+    private BabyBeefService babyBeefService;
+
+    com.google.gson.Gson Gson;
+
+    private final Logger logger = LoggerFactory.getLogger(BabyBeefController.class);
+
+    @ApiOperation(value = "Creating for TakeFast")
+    @PostMapping("/create/babyBeef")
+    public ResponseEntity<BabyBeef> createBabyBeef(@RequestBody BabyBeef babyBeef) throws RoleInfoNotFoundException {
+
+        return new ResponseEntity<BabyBeef>(babyBeefService.createBabyBeef(babyBeef), HttpStatus.CREATED);
+    }
+
+    @ApiOperation(value = "Getting for Client")
+    @GetMapping("/retrieve/babyBeef")
+    public ResponseEntity<List<BabyBeef>> retrieveBabyBeefClient() {
+
+        return new ResponseEntity<List<BabyBeef>>(babyBeefService.retrieveBabyBeefClient(), new HttpHeaders(), HttpStatus.OK);
+    }
+
+    @ApiOperation(value = "Getting for Partner")
+    @GetMapping("/babyBeef")
+    public ResponseEntity<List<BabyBeef>> retrieveBabyBeefPartner() {
+
+        return new ResponseEntity<List<BabyBeef>>(babyBeefService.retrieveBabyBeefPartner(), new HttpHeaders(), HttpStatus.OK);
+    }
+
+    @ApiOperation(value = "Updating disponibility for Partner")
+    @PutMapping("/update/disponibility/babyBeef")
+    public ResponseEntity<HttpStatus> updateDisponibilityBabyBeef(@RequestParam(required = true) String name, @RequestParam(required = true) Boolean disponibility) throws RoleInfoNotFoundException {
+
+        return new ResponseEntity<HttpStatus>(babyBeefService.updateDisponibilityBabyBeef(name, disponibility), new HttpHeaders(), HttpStatus.OK);
+    }
+
+    @ApiOperation(value = "Updating value for Partner")
+    @PutMapping("/update/value/babyBeef")
+    public ResponseEntity<HttpStatus> updateValueBabyBeef(@RequestParam(required = true) Double value, @RequestParam(required = true) String name) throws RoleInfoNotFoundException {
+
+        return new ResponseEntity<HttpStatus>(babyBeefService.updateValueBabyBeef(value, name), new HttpHeaders(), HttpStatus.OK);
+    }
+}

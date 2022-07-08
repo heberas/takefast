@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 
 
 @Entity
-@Table(name = "petisco_baby_beef")
+@Table(name = "baby_beef")
 public class BabyBeef {
 
     @Id
@@ -19,6 +19,8 @@ public class BabyBeef {
     private LocalDateTime created;
     @Column(name = "name", nullable = false)
     private String name;
+    @Column(name = "specialty", nullable = false)
+    private String specialty;
     @Column(name = "value", nullable = false)
     private BigDecimal value;
     @Column(name = "disponibility", nullable = false)
@@ -65,5 +67,13 @@ public class BabyBeef {
 
     public void setUpdateDisponibility(LocalDateTime updateDisponibility) {
         this.updateDisponibility = updateDisponibility;
+    }
+
+    public String getSpecialty() {
+        return specialty;
+    }
+
+    public void setSpecialty(String specialty) {
+        this.specialty = specialty;
     }
 }

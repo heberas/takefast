@@ -31,7 +31,7 @@ public class BabyBeefService {
     @Autowired
     private EntityManager em;
 
-    public BabyBeef createPetiscoBabyBeef(BabyBeef babyBeef) {
+    public BabyBeef createBabyBeef(BabyBeef babyBeef) {
 
         babyBeef.setCreated(LocalDateTime.now());
         babyBeef.setDisponibility(true);
@@ -40,7 +40,7 @@ public class BabyBeefService {
         return babyBeefRepository.save(DozerBeanMapperBuilder.buildDefault().map(babyBeef, BabyBeef.class));
     }
 
-    public List<BabyBeef> retrievePetiscoBabyBeefClient() {
+    public List<BabyBeef> retrieveBabyBeefClient() {
 
         List<BabyBeef> response = babyBeefRepository.findAll().stream().filter(t -> t.getDisponibility().equals(true)).collect(Collectors.toList());
 
@@ -51,6 +51,7 @@ public class BabyBeefService {
             babyBeef.setCreated(l.getCreated());
             babyBeef.setDisponibility(l.getDisponibility());
             babyBeef.setName(l.getName().replace("+", " "));
+            babyBeef.setSpecialty(l.getSpecialty());
             babyBeef.setUpdateDisponibility(l.getUpdateDisponibility());
             list.add(babyBeef);
 
@@ -58,7 +59,7 @@ public class BabyBeefService {
         return list;
     }
 
-    public List<BabyBeef> retrievePetiscoBabyBeefPartner() {
+    public List<BabyBeef> retrieveBabyBeefPartner() {
 
         List<BabyBeef> response = babyBeefRepository.findAll();
 
@@ -69,6 +70,7 @@ public class BabyBeefService {
             babyBeef.setCreated(l.getCreated());
             babyBeef.setDisponibility(l.getDisponibility());
             babyBeef.setName(l.getName().replace("+", " "));
+            babyBeef.setSpecialty(l.getSpecialty());
             babyBeef.setUpdateDisponibility(l.getUpdateDisponibility());
             list.add(babyBeef);
 
@@ -76,7 +78,7 @@ public class BabyBeefService {
         return list;
     }
 
-    public HttpStatus updateDisponibilityPetiscoBabyBeef(String name, Boolean disponibility) {
+    public HttpStatus updateDisponibilityBabyBeef(String name, Boolean disponibility) {
         try {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
             LocalDateTime update_disponibility = LocalDateTime.parse(LocalDateTime.now().format(formatter), formatter);
@@ -94,7 +96,7 @@ public class BabyBeefService {
         return HttpStatus.OK;
     }
 
-    public HttpStatus updateValuePetiscoBabyBeef(Double value, String name) {
+    public HttpStatus updateValueBabyBeef(Double value, String name) {
         try {
             Long id = babyBeefRepository.findByIdWhereName(name.replace(" ", "+"));
             if (id == null) {
