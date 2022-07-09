@@ -1,7 +1,9 @@
 package br.com.takeFast.controller;
 
 import br.com.takeFast.model.BabyBeef;
+import br.com.takeFast.model.Calculate;
 import br.com.takeFast.service.BabyBeefService;
+import br.com.takeFast.service.CalculateService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiResponse;
@@ -15,6 +17,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import javax.management.relation.RoleInfoNotFoundException;
+import java.math.BigDecimal;
 import java.util.List;
 
 
@@ -28,6 +31,9 @@ public class BabyBeefController {
 
     @Autowired
     private BabyBeefService babyBeefService;
+
+    @Autowired
+    private CalculateService calculateService;
 
     com.google.gson.Gson Gson;
 
@@ -66,5 +72,12 @@ public class BabyBeefController {
     public ResponseEntity<HttpStatus> updateValueBabyBeef(@RequestParam(required = true) Double value, @RequestParam(required = true) String name) throws RoleInfoNotFoundException {
 
         return new ResponseEntity<HttpStatus>(babyBeefService.updateValueBabyBeef(value, name), new HttpHeaders(), HttpStatus.OK);
+    }
+
+    @ApiOperation(value = "Getting calculate")
+    @PostMapping("/calculate")
+    public BigDecimal calculate(@RequestBody List<Calculate> calculate) {
+
+        return calculateService.calculate(calculate);
     }
 }
