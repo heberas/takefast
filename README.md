@@ -31,6 +31,29 @@ curl --location --request PUT 'http://localhost:8080/takeFast/update/disponibili
 curl --location --request PUT 'http://localhost:8080/takeFast/update/value/babyBeef?value=8.50&name=Rolinho De Goiaba' \
 --header 'Content-Type: application/json'
 
+curl --location --request POST 'http://localhost:8080/takeFast/calculate' \
+--header 'Content-Type: application/json' \
+--data-raw '[
+{
+"name": "Yakisoba",
+"value": "10.0",
+"qtde": 2,
+"table": 1
+},
+{
+"name": "Moqueca",
+"value": "10.0",
+"qtde": 3,
+"table": 1
+},
+{
+"name": "Rolinho",
+"value": "10.55",
+"qtde": 2,
+"table": 1
+}
+]'
+
 -------------------
 
 
