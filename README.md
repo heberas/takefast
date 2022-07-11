@@ -3,11 +3,17 @@ Project TakeFast
 Database: MYSQL
 -------------------
 create database take_fast;
+
 desc baby_beef;
+
 select * from baby_beef;
+
 select id, created, disponibility, name, specialty, update_disponibility, value from baby_beef where specialty = 'Principal';
+
 select id, created, disponibility, name, specialty, update_disponibility, value from baby_beef where specialty = 'Entrada';
+
 update baby_beef set disponibility = true where id = '1';
+
 delete from baby_beef where id = 1;
 
 -------------------
