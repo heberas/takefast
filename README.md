@@ -1,6 +1,6 @@
 Project TakeFast
 
-Banco de Dados: MYSQL
+Database: MYSQL
 -------------------
 create database take_fast;
 desc baby_beef;
