@@ -46,6 +46,13 @@ public class BabyBeefController {
         return new ResponseEntity<BabyBeef>(babyBeefService.createBabyBeef(babyBeef), HttpStatus.CREATED);
     }
 
+    @ApiOperation(value = "Getting calculate")
+    @PostMapping("/calculate")
+    public BigDecimal calculate(@RequestBody List<Calculate> calculate) {
+
+        return calculateService.calculate(calculate);
+    }
+
     @ApiOperation(value = "Getting for Client")
     @GetMapping("/retrieve/babyBeef")
     public ResponseEntity<List<BabyBeef>> retrieveBabyBeefClient(@RequestParam(required = true) String specialty) {
@@ -72,12 +79,5 @@ public class BabyBeefController {
     public ResponseEntity<HttpStatus> updateValueBabyBeef(@RequestParam(required = true) Double value, @RequestParam(required = true) String name) throws RoleInfoNotFoundException {
 
         return new ResponseEntity<HttpStatus>(babyBeefService.updateValueBabyBeef(value, name), new HttpHeaders(), HttpStatus.OK);
-    }
-
-    @ApiOperation(value = "Getting calculate")
-    @PostMapping("/calculate")
-    public BigDecimal calculate(@RequestBody List<Calculate> calculate) {
-
-        return calculateService.calculate(calculate);
     }
 }
