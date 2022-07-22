@@ -31,6 +31,8 @@ public class BabyBeefService {
     @Autowired
     private EntityManager em;
 
+    private static final String SPECIALTY = "ENTRADA";
+
     public BabyBeef createBabyBeef(BabyBeef babyBeef) {
 
         babyBeef.setCreated(LocalDateTime.now());
@@ -116,6 +118,16 @@ public class BabyBeefService {
     }
 
     public static List<BabyBeef> toListTakeFast(List<BabyBeef> lista) {
+
+        for (BabyBeef babyBeef : lista) {
+            if (babyBeef.getName() != "NameTal") {
+                // TODO ()
+                if (babyBeef.getSpecialty().equalsIgnoreCase(SPECIALTY) && babyBeef.getCreated().equals(LocalDateTime.now())) {
+                    // TODO ()
+                }
+            }
+        }
+
         List<BabyBeef> list = new ArrayList<>();
         lista.forEach(l -> {
             BabyBeef babyBeef = new BabyBeef();
