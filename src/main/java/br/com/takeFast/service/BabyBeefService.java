@@ -120,7 +120,7 @@ public class BabyBeefService {
     public static List<BabyBeef> toListTakeFast(List<BabyBeef> lista) {
 
         for (BabyBeef babyBeef : lista) {
-            if (babyBeef.getName() != "NameTal") {
+            if (babyBeef.getName() != "Name") {
                 // TODO ()
                 if (babyBeef.getSpecialty().equalsIgnoreCase(SPECIALTY) && babyBeef.getCreated().equals(LocalDateTime.now())) {
                     // TODO ()
