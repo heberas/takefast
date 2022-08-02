@@ -10,7 +10,7 @@ public class ThymeleafController {
     
     @GetMapping("/login")
     public String login(Model model) {
-        model.addAttribute("stamps", null);
+        model.addAttribute("string", null);
         return "login";
     }
 }
