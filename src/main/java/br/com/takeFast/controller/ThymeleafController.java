@@ -20,7 +20,6 @@ public class ThymeleafController {
     public String partner(@RequestParam(required = true) String partner, @RequestParam(required = true) String user, @RequestParam(required = true) String password) {
         try {
             //TODO (Validating partner, user and password)
-            //String partner = "babybeef";
             return "/partner/" + partner.toLowerCase();
         } catch (Exception ex) {
             return "//TODO (throw partner or user or password)";
