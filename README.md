@@ -60,6 +60,10 @@ curl --location --request POST 'http://localhost:8080/takeFast/calculate' \
 }
 ]'
 
+curl --location --request GET 'http://localhost:8080/takefast'
+
+curl --location --request POST 'http://localhost:8080/takefast/partner?partner=babybeef&user=root&password=root'
+
 -------------------
 
 
