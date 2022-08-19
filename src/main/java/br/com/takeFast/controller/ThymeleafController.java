@@ -7,10 +7,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
 public class ThymeleafController {
-    
-    @GetMapping("/login")
+
+    @GetMapping("/home")
     public String login(Model model) {
-        model.addAttribute("string", null);
-        return "login";
+        return "home";
     }
 }
