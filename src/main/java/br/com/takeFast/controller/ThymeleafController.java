@@ -21,7 +21,7 @@ public class ThymeleafController {
         try {
             //TODO (Validating partner, user and password)
             //String partner = "babybeef";
-            return "/partner/" + partner;
+            return "/partner/" + partner.toLowerCase();
         } catch (Exception ex) {
             return "//TODO (throw partner not found)";
         }
