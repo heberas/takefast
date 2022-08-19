@@ -23,7 +23,7 @@ public class ThymeleafController {
             //String partner = "babybeef";
             return "/partner/" + partner.toLowerCase();
         } catch (Exception ex) {
-            return "//TODO (throw partner not found)";
+            return "//TODO (throw partner or user or password)";
         }
     }
 }
