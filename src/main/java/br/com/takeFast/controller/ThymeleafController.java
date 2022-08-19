@@ -2,7 +2,9 @@ package br.com.takeFast.controller;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 
 @Controller
@@ -14,11 +16,11 @@ public class ThymeleafController {
         return "/index";
     }
 
-    @GetMapping("/partner")
-    public String partner() {
+    @PostMapping("/partner")
+    public String partner(@RequestParam(required = true) String partner, @RequestParam(required = true) String user, @RequestParam(required = true) String password) {
         try {
-            //TODO (Validating partner)
-            String partner = "babybeef";
+            //TODO (Validating partner, user and password)
+            //String partner = "babybeef";
             return "/partner/" + partner;
         } catch (Exception ex) {
             return "//TODO (throw partner not found)";
