@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="pt" xmlns="http://www.w3.org/1999/xhtml">
+<html lang="pt" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
 <head>
     <title>Babybeef</title>
     <meta charset="UTF-8"/>
@@ -36,7 +38,7 @@
         <nav class="sidebar sidebar-open">
             <ul class="nav nav-pills">
                 <li class="nav-item"><a class="nav-link " href="/"> <i
-                        class="oi oi-home"></i> <span>Home</span>
+                        class="oi oi-menu"></i> <span>Menu</span>
                 </a></li>
             </ul>
 
@@ -87,7 +89,7 @@
                         <td>1</td>
                         <td>Entrada</td>
                         <td colspan="2">
-                            <a class="btn btn-primary" href="/takeFast/retrieve/babyBeef?specialty=Entrada"
+                            <a class="btn btn-primary" href="/takefast/listar?specialty=Entrada"
                                role="button">
                                 <span class="oi oi-brush" title="Listar" aria-hidden="true"></span>
                             </a>
@@ -105,7 +107,7 @@
                         <td>2</td>
                         <td>Principal</td>
                         <td colspan="2">
-                            <a class="btn btn-primary" href="/takeFast/retrieve/babyBeef?specialty=Principal"
+                            <a class="btn btn-primary" href="/takefast/listar?specialty=Principal"
                                role="button">
                                 <span class="oi oi-brush" title="Listar" aria-hidden="true"></span>
                             </a>
@@ -123,7 +125,7 @@
                         <td>3</td>
                         <td>Sobremesa</td>
                         <td colspan="2">
-                            <a class="btn btn-primary" href="/takeFast/retrieve/babyBeef?specialty=Sobremesa"
+                            <a class="btn btn-primary" href="/takefast/listar?specialty=Sobremesa"
                                role="button">
                                 <span class="oi oi-brush" title="Listar" aria-hidden="true"></span>
                             </a>
@@ -141,7 +143,7 @@
                         <td>4</td>
                         <td>Bebidas</td>
                         <td colspan="2">
-                            <a class="btn btn-primary" href="/takeFast/retrieve/babyBeef?specialty=Bebidas"
+                            <a class="btn btn-primary" href="/takefast/listar?specialty=Bebidas"
                                role="button">
                                 <span class="oi oi-brush" title="Listar" aria-hidden="true"></span>
                             </a>
@@ -187,6 +189,7 @@
 	        $(".sidebar").toggleClass("sidebar-open");
 	    })
 	});
+
 
 </script>
 </body>

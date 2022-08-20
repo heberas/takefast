@@ -1,6 +1,9 @@
 package br.com.takeFast.controller;
 
+import br.com.takeFast.service.BabyBeefService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -10,6 +13,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Controller
 @RequestMapping("/takefast")
 public class ThymeleafController {
+
+    @Autowired
+    private BabyBeefService babyBeefService;
 
     @GetMapping("")
     public String home() {
@@ -29,5 +35,11 @@ public class ThymeleafController {
     @GetMapping("/babybeef")
     public String lista() {
         return "/partner/babybeef";
+    }
+
+    @GetMapping("/listar")
+    public String listar(ModelMap model, @RequestParam(required = true) String specialty) {
+        model.addAttribute("lista", babyBeefService.retrieveBabyBeefClient(specialty));
+        return "/partner/lista";
     }
 }
