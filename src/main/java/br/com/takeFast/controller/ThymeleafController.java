@@ -25,4 +25,9 @@ public class ThymeleafController {
             return "//TODO (throw partner or user or password)";
         }
     }
+
+    @GetMapping("/babybeef")
+    public String lista() {
+        return "/partner/babybeef";
+    }
 }

@@ -3,6 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <title>Home</title>
+
+    <!-- Bootstrap core CSS -->
+    <link href="/webjars/bootstrap/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="/webjars/open-iconic/font/css/open-iconic-bootstrap.min.css" rel="stylesheet"/>
 </head>
 <body border="1">
 <br><br><br>
@@ -38,6 +42,33 @@
             <input type="text" id="txtPassword">
         </td>
     </tr>
+    </div>
 </table>
+<footer class="layout-footer">
+    <div class="container">
+        <span class="footer-copy">&copy; 2022 TakeFast. Todos os direitos reservados.</span>
+    </div>
+</footer>
+<!-- Bootstrap core JavaScript
+================================================== -->
+<!-- Placed at the end of the document so the pages load faster -->
+<script src="/webjars/jquery/jquery.min.js"></script>
+<script src="/webjars/jquery-mask-plugin/dist/jquery.mask.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+<script src="/webjars/bootstrap/js/bootstrap.min.js"></script>
+<script type="text/javascript">
+
+		$(function() {
+			$('[data-toggle="popover"]').popover();
+		});
+
+		$(document).ready(function(){
+		    $(".navbar-toggle").click(function(){
+		        $(".sidebar").toggleClass("sidebar-open");
+		    })
+		});
+
+
+</script>
 </body>
 </html>
