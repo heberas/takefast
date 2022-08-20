@@ -38,8 +38,14 @@ public class ThymeleafController {
     }
 
     @GetMapping("/listar")
-    public String listar(ModelMap model, @RequestParam(required = true) String specialty) {
-        model.addAttribute("lista", babyBeefService.retrieveBabyBeefClient(specialty));
-        return "/partner/lista";
+    public String listaEspecialidade(ModelMap model, @RequestParam(required = true) String specialty) {
+        model.addAttribute("listaEspecialidade", babyBeefService.retrieveBabyBeefClient(specialty));
+        return "/partner/listaEspecialidade";
+    }
+
+    @GetMapping("/lista")
+    public String listaBabybeef(ModelMap model) {
+        model.addAttribute("listaBabybeef", babyBeefService.retrieveBabyBeefPartner());
+        return "/partner/listaBabybeef";
     }
 }
