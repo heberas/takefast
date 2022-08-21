@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt" xmlns="http://www.w3.org/1999/xhtml"
       xmlns:th="http://www.thymeleaf.org"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+>
 <head>
     <title>Babybeef</title>
     <meta charset="UTF-8"/>
@@ -69,12 +69,10 @@
                         <label for="name">Atualizar</label>
                         <input type="text" class="form-control" id="name"
                                placeholder="Nome" autofocus="autofocus" th:field="*{name}"/>
-                        <input id="disponibility"
-                               placeholder="Disponibility" autofocus="autofocus" th:field="*{disponibility}"/>
-                        <datalist>
-                            <option>true</option>
-                            <option>false</option>
-                        </datalist>
+                        <select name="Disponibility" id="Disponibility" th:field="*{disponibility}">
+                            <option value="true">true</option>
+                            <option value="false">false</option>
+                        </select>
                     </div>
                 </div>
                 <button type="submit" class="btn btn-primary btn-sm">Enviar</button>
@@ -100,6 +98,10 @@
 	        $(".sidebar").toggleClass("sidebar-open");
 	    })
 	});
+
+
+
+
 
 
 
