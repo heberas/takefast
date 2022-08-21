@@ -60,6 +60,6 @@ public class ThymeleafController {
     public String salvar(BabyBeef babyBeef, RedirectAttributes attr) {
         babyBeefService.createBabyBeef(babyBeef);
         attr.addFlashAttribute("success", "Inserido com sucesso.");
-        return "redirect:/partner/cadastrar";
+        return "redirect:/takefast/cadastro";
     }
 }

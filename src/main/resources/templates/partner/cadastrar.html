@@ -68,7 +68,11 @@
                     <div class="form-group col-md-6">
                         <label for="name">Cadastrar</label>
                         <input type="text" class="form-control" id="name"
-                               placeholder="Nome Departamento" autofocus="autofocus" th:field="*{name}"/>
+                               placeholder="Nome" autofocus="autofocus" th:field="*{name}"/>
+                        <input type="text" class="form-control" id="specialty"
+                               placeholder="Especialidade" autofocus="autofocus" th:field="*{specialty}"/>
+                        <input type="text" class="form-control" id="value"
+                               placeholder="Valor" autofocus="autofocus" th:field="*{value}"/>
                     </div>
                 </div>
                 <button type="submit" class="btn btn-primary btn-sm">Salvar</button>
