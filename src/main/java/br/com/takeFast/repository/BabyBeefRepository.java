@@ -8,12 +8,16 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 
 public interface BabyBeefRepository extends JpaRepository<BabyBeef, Long> {
 
     // UsandoNativeQuery
     @Query(value = "select id from baby_beef p where p.name = :name", nativeQuery = true)
     Long findByIdWhereName(String name);
+
+    @Query(value = "select * from baby_beef order by specialty" , nativeQuery = true)
+    List<BabyBeef> retrieveOrderBySpecialty();
 
     @Transactional
     @Modifying

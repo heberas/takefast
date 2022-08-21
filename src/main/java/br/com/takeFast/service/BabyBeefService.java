@@ -46,14 +46,40 @@ public class BabyBeefService {
 
     public List<BabyBeef> retrieveBabyBeefClient(String specialty, Boolean disponibility) {
         if (specialty.isEmpty() || specialty == null) {
-            return babyBeefRepository.findAll().stream().filter(t -> t.getDisponibility().equals(disponibility)).collect(Collectors.toList());
+            List<BabyBeef> listFiltered = babyBeefRepository.retrieveOrderBySpecialty().stream().filter(t -> t.getDisponibility().equals(disponibility)).collect(Collectors.toList());
+            List<BabyBeef> list = new ArrayList<>();
+            listFiltered.forEach(l -> {
+                BabyBeef babyBeef = new BabyBeef();
+                babyBeef.setValue(toRoundCurrency(l.getValue()));
+                babyBeef.setCreated(l.getCreated());
+                babyBeef.setDisponibility(l.getDisponibility());
+                babyBeef.setName(l.getName().replace("+", " "));
+                babyBeef.setSpecialty(l.getSpecialty());
+                babyBeef.setUpdateDisponibility(l.getUpdateDisponibility());
+                list.add(babyBeef);
+
+            });
+            return list;
         }
 
         if (disponibility == null) {
-            return babyBeefRepository.findAll().stream().filter(t -> t.getSpecialty().equals(specialty)).collect(Collectors.toList());
+            List<BabyBeef> listFiltered = babyBeefRepository.retrieveOrderBySpecialty().stream().filter(t -> t.getSpecialty().equals(specialty)).collect(Collectors.toList());
+            List<BabyBeef> list = new ArrayList<>();
+            listFiltered.forEach(l -> {
+                BabyBeef babyBeef = new BabyBeef();
+                babyBeef.setValue(toRoundCurrency(l.getValue()));
+                babyBeef.setCreated(l.getCreated());
+                babyBeef.setDisponibility(l.getDisponibility());
+                babyBeef.setName(l.getName().replace("+", " "));
+                babyBeef.setSpecialty(l.getSpecialty());
+                babyBeef.setUpdateDisponibility(l.getUpdateDisponibility());
+                list.add(babyBeef);
+
+            });
+            return list;
         }
 
-        List<BabyBeef> listFilteredForSpecialty = babyBeefRepository.findAll().stream().filter(s -> s.getSpecialty().equals(specialty)).collect(Collectors.toList());
+        List<BabyBeef> listFilteredForSpecialty = babyBeefRepository.retrieveOrderBySpecialty().stream().filter(s -> s.getSpecialty().equals(specialty)).collect(Collectors.toList());
         List<BabyBeef> listFilteredForTrue = listFilteredForSpecialty.stream().filter(d -> d.getDisponibility().equals(disponibility)).collect(Collectors.toList());
 
         List<BabyBeef> list = new ArrayList<>();
@@ -73,7 +99,7 @@ public class BabyBeefService {
 
     public List<BabyBeef> retrieveBabyBeefPartner() {
 
-        List<BabyBeef> response = babyBeefRepository.findAll();
+        List<BabyBeef> response = babyBeefRepository.retrieveOrderBySpecialty();
 
         List<BabyBeef> list = new ArrayList<>();
         response.forEach(l -> {
