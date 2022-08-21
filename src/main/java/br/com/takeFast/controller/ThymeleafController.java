@@ -25,7 +25,7 @@ public class ThymeleafController {
     public String partner(@RequestParam(required = true) String partner, @RequestParam(required = true) String user, @RequestParam(required = true) String password) {
         try {
             //TODO (Validating partner, user and password)
-            return "/partner/" + partner.toLowerCase();
+            return "/babybeef/" + partner.toLowerCase();
         } catch (Exception ex) {
             return "//TODO (throw partner or user or password)";
         }
@@ -33,24 +33,24 @@ public class ThymeleafController {
 
     @GetMapping("/babybeef")
     public String lista() {
-        return "/partner/babybeef";
+        return "/babybeef/babybeef";
     }
 
     @GetMapping("/listar")
     public String listaEspecialidade(ModelMap model, @RequestParam(required = true) String specialty, @RequestParam(required = false) Boolean disponibility) {
         model.addAttribute("listaEspecialidade", babyBeefService.retrieveBabyBeefClient(specialty, disponibility));
-        return "/partner/listaEspecialidade";
+        return "/babybeef/listaEspecialidade";
     }
 
     @GetMapping("/lista")
     public String listaBabybeef(ModelMap model) {
         model.addAttribute("listaBabybeef", babyBeefService.retrieveBabyBeefPartner());
-        return "/partner/listaBabybeef";
+        return "/babybeef/listaBabybeef";
     }
 
     @GetMapping("/cadastro")
     public String cadastro(BabyBeef babyBeef) {
-        return "/partner/cadastrar";
+        return "/babybeef/cadastrar";
     }
 
     @PostMapping("/salvar")
@@ -62,7 +62,7 @@ public class ThymeleafController {
 
     @GetMapping("/atualizar")
     public String atualizar(BabyBeef babyBeef) {
-        return "/partner/atualizar";
+        return "/babybeef/atualizar";
     }
 
     @PostMapping("/update/disponibility")
