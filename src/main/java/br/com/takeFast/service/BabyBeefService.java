@@ -36,9 +36,9 @@ public class BabyBeefService {
     public BabyBeef createBabyBeef(BabyBeef babyBeef) {
 
         babyBeef.setName(babyBeef.getName().replace(" ", "+"));
-        babyBeef.setCreated(LocalDateTime.now());
+        babyBeef.setCreated(LocalDateTime.now().toString());
         babyBeef.setDisponibility(true);
-        babyBeef.setUpdateDisponibility(LocalDateTime.now());
+        babyBeef.setUpdateDisponibility(LocalDateTime.now().toString());
 
 
         return babyBeefRepository.save(DozerBeanMapperBuilder.buildDefault().map(babyBeef, BabyBeef.class));

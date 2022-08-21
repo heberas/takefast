@@ -22,7 +22,7 @@ public class BabyBeef {
     private Long id;
     @Column(name = "created", nullable = false)
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd/MM/yyyy HH:mm:ss")
-    private LocalDateTime created;
+    private String created;
     @Column(name = "name", nullable = false)
     private String name;
     @Column(name = "specialty", nullable = false)
@@ -33,5 +33,5 @@ public class BabyBeef {
     private Boolean disponibility;
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd/MM/yyyy HH:mm:ss")
     @Column(name = "update_disponibility", nullable = false)
-    private LocalDateTime updateDisponibility;
+    private String updateDisponibility;
 }
