@@ -70,7 +70,11 @@
                         <input type="text" class="form-control" id="name"
                                placeholder="Nome" autofocus="autofocus" th:field="*{name}"/>
                         <input type="text" class="form-control" id="disponibility"
-                               placeholder="Disponibilidade" autofocus="autofocus" th:field="*{disponibility}"/>
+                               placeholder="Disponibility" autofocus="autofocus" th:field="*{disponibility}"/>
+                        <datalist>
+                            <option>true</option>
+                            <option>false</option>
+                        </datalist>
                     </div>
                 </div>
                 <button type="submit" class="btn btn-primary btn-sm">Enviar</button>
@@ -96,6 +100,14 @@
 	        $(".sidebar").toggleClass("sidebar-open");
 	    })
 	});
+
+
+
+
+
+
+
+
 
 
 
