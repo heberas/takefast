@@ -69,9 +69,13 @@
                         <label for="name">Cadastrar</label>
                         <input type="text" class="form-control" id="name"
                                placeholder="Nome" autofocus="autofocus" th:field="*{name}"/>
-                        <input type="text" class="form-control" id="specialty"
-                               placeholder="Especialidade" autofocus="autofocus" th:field="*{specialty}"/>
-                        <input type="text" class="form-control" id="value"
+                        <select name="Specialty" id="specialty" th:field="*{specialty}">
+                            <option value="Entrada">Entrada</option>
+                            <option value="Principal">Principal</option>
+                            <option value="Sobremesa">Sobremesa</option>
+                            <option value="Bebidas">Bebidas</option>
+                        </select>
+                        <input type="number" class="form-control" id="value"
                                placeholder="Valor" autofocus="autofocus" th:field="*{value}"/>
                     </div>
                 </div>
