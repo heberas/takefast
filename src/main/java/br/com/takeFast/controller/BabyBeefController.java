@@ -50,11 +50,11 @@ public class BabyBeefController {
         return calculateService.calculate(calculate);
     }
 
-    @ApiOperation(value = "Getting for Client")
+    @ApiOperation(value = "Getting for Client true")
     @GetMapping("/retrieve/babyBeef")
-    public ResponseEntity<List<BabyBeef>> retrieveBabyBeefClient(@RequestParam(required = true) String specialty) {
+    public ResponseEntity<List<BabyBeef>> retrieveBabyBeefClientTrue(@RequestParam(required = true) String specialty, @RequestParam(required = false) Boolean disponibility) {
 
-        return new ResponseEntity<List<BabyBeef>>(babyBeefService.retrieveBabyBeefClient(specialty), new HttpHeaders(), HttpStatus.OK);
+        return new ResponseEntity<List<BabyBeef>>(babyBeefService.retrieveBabyBeefClient(specialty, disponibility), new HttpHeaders(), HttpStatus.OK);
     }
 
     @ApiOperation(value = "Getting for Partner")

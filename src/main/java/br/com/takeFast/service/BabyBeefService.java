@@ -44,13 +44,17 @@ public class BabyBeefService {
         return babyBeefRepository.save(DozerBeanMapperBuilder.buildDefault().map(babyBeef, BabyBeef.class));
     }
 
-    public List<BabyBeef> retrieveBabyBeefClient(String specialty) {
+    public List<BabyBeef> retrieveBabyBeefClient(String specialty, Boolean disponibility) {
         if (specialty.isEmpty() || specialty == null) {
-            return babyBeefRepository.findAll().stream().filter(t -> t.getDisponibility().equals(true)).collect(Collectors.toList());
+            return babyBeefRepository.findAll().stream().filter(t -> t.getDisponibility().equals(disponibility)).collect(Collectors.toList());
+        }
+
+        if (disponibility == null) {
+            return babyBeefRepository.findAll().stream().filter(t -> t.getSpecialty().equals(specialty)).collect(Collectors.toList());
         }
 
         List<BabyBeef> listFilteredForSpecialty = babyBeefRepository.findAll().stream().filter(s -> s.getSpecialty().equals(specialty)).collect(Collectors.toList());
-        List<BabyBeef> listFilteredForTrue = listFilteredForSpecialty.stream().filter(d -> d.getDisponibility().equals(true)).collect(Collectors.toList());
+        List<BabyBeef> listFilteredForTrue = listFilteredForSpecialty.stream().filter(d -> d.getDisponibility().equals(disponibility)).collect(Collectors.toList());
 
         List<BabyBeef> list = new ArrayList<>();
         listFilteredForTrue.forEach(l -> {

@@ -37,8 +37,8 @@ public class ThymeleafController {
     }
 
     @GetMapping("/listar")
-    public String listaEspecialidade(ModelMap model, @RequestParam(required = true) String specialty) {
-        model.addAttribute("listaEspecialidade", babyBeefService.retrieveBabyBeefClient(specialty));
+    public String listaEspecialidade(ModelMap model, @RequestParam(required = true) String specialty, @RequestParam(required = false) Boolean disponibility) {
+        model.addAttribute("listaEspecialidade", babyBeefService.retrieveBabyBeefClient(specialty, disponibility));
         return "/partner/listaEspecialidade";
     }
 
