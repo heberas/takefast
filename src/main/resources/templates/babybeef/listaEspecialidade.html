@@ -66,22 +66,18 @@
                 <table class="table table-striped table-hover table-sm">
                     <thead>
                     <tr>
-                        <th>Criação</th>
                         <th>Nome</th>
                         <th>Especialidade</th>
                         <th>Valor</th>
                         <th>Disponibilidade</th>
-                        <th>Atualização da Disponibilidade</th>
                     </tr>
                     </thead>
                     <tbody>
                     <tr th:each="d : ${listaEspecialidade}">
-                        <td th:text=${d.created}>Criação</td>
                         <td th:text="${d.name}">Nome</td>
                         <td th:text=${d.specialty}>Especialidade</td>
                         <td th:text="${d.value}">Valor</td>
                         <td th:text=${d.disponibility}>Disponibilidade</td>
-                        <td th:text="${d.updateDisponibility}">Atualização da Disponibilidade</td>
                         <td colspan="2">
                             <a class="btn btn-warning" href="/takefast/atualizar"
                                role="button">
