@@ -62,7 +62,7 @@
         </nav>
 
         <div class="container" id="cadastro">
-
+            <div th:replace="babybeef/alert"></div>
             <form th:action="@{/takefast/salvar}" th:object="${babyBeef}" method="POST">
                 <div class="form-row">
                     <div class="form-group col-md-6">
@@ -75,7 +75,7 @@
                             <option value="Sobremesa">Sobremesa</option>
                             <option value="Bebida">Bebida</option>
                         </select>
-                        <div> </div>
+                        <div></div>
                         <input type="number" min="0.00" max="10000.00" step="0.01" id="value"
                                placeholder="Valor" autofocus="autofocus" th:field="*{value}"/>
                     </div>
@@ -103,6 +103,7 @@
 	        $(".sidebar").toggleClass("sidebar-open");
 	    })
 	});
+
 
 
 

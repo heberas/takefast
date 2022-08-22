@@ -5,7 +5,10 @@ import br.com.takeFast.service.BabyBeefService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 
@@ -55,9 +58,14 @@ public class ThymeleafController {
 
     @PostMapping("/salvar")
     public String salvar(BabyBeef babyBeef, RedirectAttributes attr) {
-        babyBeefService.createBabyBeef(babyBeef);
-        attr.addFlashAttribute("success", "Inserido com sucesso.");
-        return "redirect:/takefast/cadastro";
+        try {
+            babyBeefService.createBabyBeef(babyBeef);
+            attr.addFlashAttribute("success", "Cadastrado com sucesso.");
+            return "redirect:/takefast/cadastro";
+        } catch (Exception ex) {
+            attr.addFlashAttribute("fail", "Não foi cadastrado.");
+            return "redirect:/takefast/cadastro";
+        }
     }
 
     @GetMapping("/atualizar")
@@ -67,8 +75,13 @@ public class ThymeleafController {
 
     @PostMapping("/update/disponibility")
     public String atualizarDisponibilidade(@RequestParam(required = true) String name, @RequestParam(required = true) Boolean disponibility, RedirectAttributes attr) {
-        babyBeefService.updateDisponibilityBabyBeef(name, disponibility);
-        attr.addFlashAttribute("success", "Atualizado com sucesso.");
-        return "redirect:/takefast/atualizar";
+        try {
+            babyBeefService.updateDisponibilityBabyBeef(name, disponibility);
+            attr.addFlashAttribute("success", "Atualizado com sucesso.");
+            return "redirect:/takefast/atualizar";
+        } catch (Exception ex) {
+            attr.addFlashAttribute("fail", "Não foi atualizado.");
+            return "redirect:/takefast/atualizar";
+        }
     }
 }
