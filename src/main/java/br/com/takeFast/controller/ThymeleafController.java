@@ -6,11 +6,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import javax.validation.Valid;
 
 
 @Controller
@@ -59,7 +62,7 @@ public class ThymeleafController {
     }
 
     @PostMapping("/salvar")
-    public String salvar(BabyBeef babyBeef, RedirectAttributes attr) {
+    public String salvar(BabyBeef babyBeef, RedirectAttributes attr, BindingResult result) {
         try {
             babyBeefService.createBabyBeef(babyBeef);
             attr.addFlashAttribute("successCadastro", "Cadastrado com sucesso.");
@@ -81,7 +84,8 @@ public class ThymeleafController {
             if (babyBeefService.updateDisponibilityBabyBeef(name, disponibility) == HttpStatus.NOT_FOUND) {
                 attr.addFlashAttribute("failDisponibility", "Item não encontrado para ser atualizado.");
                 return "redirect:/takefast/atualizar";
-            };
+            }
+            ;
             attr.addFlashAttribute("successDisponibility", "Atualizado com sucesso.");
             return "redirect:/takefast/atualizar";
         } catch (Exception ex) {
@@ -96,7 +100,8 @@ public class ThymeleafController {
             if (babyBeefService.updateValueBabyBeef(value, name) == HttpStatus.NOT_FOUND) {
                 attr.addFlashAttribute("failValue", "Item não encontrado para ser atualizado.");
                 return "redirect:/takefast/atualizar";
-            };
+            }
+            ;
             attr.addFlashAttribute("successValue", "Atualizado com sucesso.");
             return "redirect:/takefast/atualizar";
         } catch (Exception ex) {

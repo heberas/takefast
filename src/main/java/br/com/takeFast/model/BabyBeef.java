@@ -4,6 +4,9 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
 
 import javax.persistence.*;
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Size;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
@@ -23,12 +26,22 @@ public class BabyBeef {
     @Column(name = "created", nullable = false)
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd/MM/yyyy HH:mm:ss")
     private LocalDateTime created;
+    @NotBlank(message = "Nome não pode estar em branco")
+    @NotNull(message = "Nome não pode ser nulo")
+    @Size(min = 5, max = 38, message
+            = "About Me must be between 5 and 38 characters")
     @Column(name = "name", nullable = false)
     private String name;
+    @NotBlank(message = "Nome não pode estar em branco")
+    @NotNull(message = "Nome não pode ser nulo")
+    @Size(min = 6, max = 10, message
+            = "About Me must be between 6 and 10 characters")
     @Column(name = "specialty", nullable = false)
     private String specialty;
     @Column(name = "value", nullable = false)
     private BigDecimal value;
+    @Size(min = 3, max = 3, message
+            = "About Me must be 3 characters")
     @Column(name = "disponibility", nullable = false)
     private String disponibility;
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd/MM/yyyy HH:mm:ss")

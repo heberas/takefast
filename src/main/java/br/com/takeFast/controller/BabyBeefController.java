@@ -16,6 +16,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import javax.management.relation.RoleInfoNotFoundException;
+import javax.validation.Valid;
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -38,7 +39,7 @@ public class BabyBeefController {
 
     @ApiOperation(value = "Creating for TakeFast")
     @PostMapping("/create/babyBeef")
-    public ResponseEntity<BabyBeef> createBabyBeef(@RequestBody BabyBeef babyBeef) throws RoleInfoNotFoundException {
+    public ResponseEntity<BabyBeef> createBabyBeef(@Valid @RequestBody BabyBeef babyBeef) throws RoleInfoNotFoundException {
 
         return new ResponseEntity<BabyBeef>(babyBeefService.createBabyBeef(babyBeef), HttpStatus.CREATED);
     }

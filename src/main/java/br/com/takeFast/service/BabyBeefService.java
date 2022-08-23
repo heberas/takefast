@@ -11,6 +11,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
+import javax.validation.Valid;
 import java.math.BigDecimal;
 import java.math.MathContext;
 import java.math.RoundingMode;
@@ -33,7 +34,7 @@ public class BabyBeefService {
 
     private static final String SPECIALTY = "ENTRADA";
 
-    public BabyBeef createBabyBeef(BabyBeef babyBeef) {
+    public BabyBeef createBabyBeef(@Valid BabyBeef babyBeef) {
 
         babyBeef.setName(babyBeef.getName().replace(" ", "+"));
         babyBeef.setCreated(LocalDateTime.now());
