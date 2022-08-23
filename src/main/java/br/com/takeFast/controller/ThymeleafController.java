@@ -68,7 +68,7 @@ public class ThymeleafController {
             attr.addFlashAttribute("successCadastro", "Cadastrado com sucesso.");
             return "redirect:/takefast/cadastro";
         } catch (Exception ex) {
-            attr.addFlashAttribute("failCadastro", "Erro ao cadastrar ítem.");
+            attr.addFlashAttribute("failCadastro", "Erro! Verifique se Nome(Em branco ou entre 3-45 caracteres) ou Valor esteja inserido corretamente.");
             return "redirect:/takefast/cadastro";
         }
     }

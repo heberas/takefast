@@ -28,8 +28,8 @@ public class BabyBeef {
     private LocalDateTime created;
     @NotBlank(message = "Nome não pode estar em branco")
     @NotNull(message = "Nome não pode ser nulo")
-    @Size(min = 5, max = 38, message
-            = "About Me must be between 5 and 38 characters")
+    @Size(min = 3, max = 45, message
+            = "About Me must be between 3 and 45 characters")
     @Column(name = "name", nullable = false)
     private String name;
     @NotBlank(message = "Nome não pode estar em branco")
