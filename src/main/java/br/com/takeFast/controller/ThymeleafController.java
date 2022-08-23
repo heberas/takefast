@@ -64,7 +64,7 @@ public class ThymeleafController {
             attr.addFlashAttribute("success", "Cadastrado com sucesso.");
             return "redirect:/takefast/cadastro";
         } catch (Exception ex) {
-            attr.addFlashAttribute("fail", "Não foi cadastrado.");
+            attr.addFlashAttribute("fail", "Erro ao cadastrar ítem.");
             return "redirect:/takefast/cadastro";
         }
     }
@@ -84,7 +84,7 @@ public class ThymeleafController {
             attr.addFlashAttribute("success", "Atualizado com sucesso.");
             return "redirect:/takefast/atualizar";
         } catch (Exception ex) {
-            attr.addFlashAttribute("fail", "Item não encontrado para ser atualizado.");
+            attr.addFlashAttribute("fail", "Item não atualizado.");
             return "redirect:/takefast/atualizar";
         }
     }
