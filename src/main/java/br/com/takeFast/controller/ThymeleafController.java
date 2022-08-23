@@ -54,6 +54,7 @@ public class ThymeleafController {
 
     @GetMapping("/cadastro")
     public String cadastro(BabyBeef babyBeef) {
+
         return "/babybeef/cadastrar";
     }
 
@@ -61,10 +62,10 @@ public class ThymeleafController {
     public String salvar(BabyBeef babyBeef, RedirectAttributes attr) {
         try {
             babyBeefService.createBabyBeef(babyBeef);
-            attr.addFlashAttribute("success", "Cadastrado com sucesso.");
+            attr.addFlashAttribute("successCadastro", "Cadastrado com sucesso.");
             return "redirect:/takefast/cadastro";
         } catch (Exception ex) {
-            attr.addFlashAttribute("fail", "Erro ao cadastrar ítem.");
+            attr.addFlashAttribute("failCadastro", "Erro ao cadastrar ítem.");
             return "redirect:/takefast/cadastro";
         }
     }
