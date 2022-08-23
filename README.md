@@ -31,7 +31,7 @@ curl --location --request GET 'http://localhost:8080/takeFast/retrieve/babyBeef'
 curl --location --request GET 'http://localhost:8080/takeFast/babyBeef' \
 --header 'Content-Type: application/json'
 
-curl --location --request PUT 'http://localhost:8080/takeFast/update/disponibility/babyBeef?name=Rolinho De Goiaba&disponibility=true' \
+curl --location --request PUT 'http://localhost:8080/takeFast/update/disponibility/babyBeef?name=Rolinho De Goiaba&disponibility=Sim' \
 --header 'Content-Type: application/json'
 
 curl --location --request PUT 'http://localhost:8080/takeFast/update/value/babyBeef?value=8.50&name=Rolinho De Goiaba' \
