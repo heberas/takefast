@@ -52,7 +52,7 @@ public class BabyBeefController {
 
     @ApiOperation(value = "Getting for Client true")
     @GetMapping("/retrieve/babyBeef")
-    public ResponseEntity<List<BabyBeef>> retrieveBabyBeefClientTrue(@RequestParam(required = true) String specialty, @RequestParam(required = false) Boolean disponibility) {
+    public ResponseEntity<List<BabyBeef>> retrieveBabyBeefClientTrue(@RequestParam(required = true) String specialty, @RequestParam(required = false) String disponibility) {
 
         return new ResponseEntity<List<BabyBeef>>(babyBeefService.retrieveBabyBeefClient(specialty, disponibility), new HttpHeaders(), HttpStatus.OK);
     }
@@ -66,7 +66,7 @@ public class BabyBeefController {
 
     @ApiOperation(value = "Updating disponibility for Partner")
     @PutMapping("/update/disponibility/babyBeef")
-    public ResponseEntity<HttpStatus> updateDisponibilityBabyBeef(@RequestParam(required = true) String name, @RequestParam(required = true) Boolean disponibility) throws RoleInfoNotFoundException {
+    public ResponseEntity<HttpStatus> updateDisponibilityBabyBeef(@RequestParam(required = true) String name, @RequestParam(required = true) String disponibility) throws RoleInfoNotFoundException {
 
         return new ResponseEntity<HttpStatus>(babyBeefService.updateDisponibilityBabyBeef(name, disponibility), new HttpHeaders(), HttpStatus.OK);
     }

@@ -37,14 +37,14 @@ public class BabyBeefService {
 
         babyBeef.setName(babyBeef.getName().replace(" ", "+"));
         babyBeef.setCreated(LocalDateTime.now());
-        babyBeef.setDisponibility(true);
+        babyBeef.setDisponibility("Sim");
         babyBeef.setUpdateDisponibility(LocalDateTime.now());
 
 
         return babyBeefRepository.save(DozerBeanMapperBuilder.buildDefault().map(babyBeef, BabyBeef.class));
     }
 
-    public List<BabyBeef> retrieveBabyBeefClient(String specialty, Boolean disponibility) {
+    public List<BabyBeef> retrieveBabyBeefClient(String specialty, String disponibility) {
         if (specialty.isEmpty() || specialty == null) {
             List<BabyBeef> listFiltered = babyBeefRepository.retrieveOrderBySpecialty().stream().filter(t -> t.getDisponibility().equals(disponibility)).collect(Collectors.toList());
             List<BabyBeef> list = new ArrayList<>();
@@ -116,7 +116,7 @@ public class BabyBeefService {
         return list;
     }
 
-    public HttpStatus updateDisponibilityBabyBeef(String name, Boolean disponibility) {
+    public HttpStatus updateDisponibilityBabyBeef(String name, String disponibility) {
         try {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
             LocalDateTime update_disponibility = LocalDateTime.parse(LocalDateTime.now().format(formatter), formatter);

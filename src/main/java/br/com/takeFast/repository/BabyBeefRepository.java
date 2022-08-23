@@ -22,7 +22,7 @@ public interface BabyBeefRepository extends JpaRepository<BabyBeef, Long> {
     @Transactional
     @Modifying
     @Query(value = "update baby_beef set disponibility = :disponibility, update_disponibility = :update_disponibility where id = :id", nativeQuery = true)
-    void updateDisponibilityById(Boolean disponibility, Long id, LocalDateTime update_disponibility);
+    void updateDisponibilityById(String disponibility, Long id, LocalDateTime update_disponibility);
 
     @Transactional
     @Modifying

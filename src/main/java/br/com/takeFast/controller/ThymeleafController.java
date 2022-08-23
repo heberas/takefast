@@ -41,7 +41,7 @@ public class ThymeleafController {
     }
 
     @GetMapping("/listar")
-    public String listaEspecialidade(ModelMap model, @RequestParam(required = true) String specialty, @RequestParam(required = false) Boolean disponibility) {
+    public String listaEspecialidade(ModelMap model, @RequestParam(required = true) String specialty, @RequestParam(required = false) String disponibility) {
         model.addAttribute("listaEspecialidade", babyBeefService.retrieveBabyBeefClient(specialty, disponibility));
         return "/babybeef/listaEspecialidade";
     }
@@ -75,7 +75,7 @@ public class ThymeleafController {
     }
 
     @PostMapping("/update/disponibility")
-    public String atualizarDisponibilidade(@RequestParam(required = true) String name, @RequestParam(required = true) Boolean disponibility, RedirectAttributes attr) {
+    public String atualizarDisponibilidade(@RequestParam(required = true) String name, @RequestParam(required = true) String disponibility, RedirectAttributes attr) {
         try {
             if (babyBeefService.updateDisponibilityBabyBeef(name, disponibility) == HttpStatus.NOT_FOUND) {
                 attr.addFlashAttribute("fail", "Item não encontrado para ser atualizado.");

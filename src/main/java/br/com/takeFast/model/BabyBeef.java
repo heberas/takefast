@@ -30,7 +30,7 @@ public class BabyBeef {
     @Column(name = "value", nullable = false)
     private BigDecimal value;
     @Column(name = "disponibility", nullable = false)
-    private Boolean disponibility;
+    private String disponibility;
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd/MM/yyyy HH:mm:ss")
     @Column(name = "update_disponibility", nullable = false)
     private LocalDateTime updateDisponibility;
