@@ -78,13 +78,28 @@ public class ThymeleafController {
     public String atualizarDisponibilidade(@RequestParam(required = true) String name, @RequestParam(required = true) String disponibility, RedirectAttributes attr) {
         try {
             if (babyBeefService.updateDisponibilityBabyBeef(name, disponibility) == HttpStatus.NOT_FOUND) {
-                attr.addFlashAttribute("fail", "Item não encontrado para ser atualizado.");
+                attr.addFlashAttribute("failDisponibility", "Item não encontrado para ser atualizado.");
                 return "redirect:/takefast/atualizar";
             };
-            attr.addFlashAttribute("success", "Atualizado com sucesso.");
+            attr.addFlashAttribute("successDisponibility", "Atualizado com sucesso.");
             return "redirect:/takefast/atualizar";
         } catch (Exception ex) {
-            attr.addFlashAttribute("fail", "Item não atualizado.");
+            attr.addFlashAttribute("failDisponibility", "Item não atualizado.");
+            return "redirect:/takefast/atualizar";
+        }
+    }
+
+    @PostMapping("/update/value")
+    public String atualizarValor(@RequestParam(required = true) Double value, @RequestParam(required = true) String name, RedirectAttributes attr) {
+        try {
+            if (babyBeefService.updateValueBabyBeef(value, name) == HttpStatus.NOT_FOUND) {
+                attr.addFlashAttribute("failValue", "Item não encontrado para ser atualizado.");
+                return "redirect:/takefast/atualizar";
+            };
+            attr.addFlashAttribute("successValue", "Atualizado com sucesso.");
+            return "redirect:/takefast/atualizar";
+        } catch (Exception ex) {
+            attr.addFlashAttribute("failValue", "Item não atualizado.");
             return "redirect:/takefast/atualizar";
         }
     }
