@@ -32,8 +32,8 @@ public class BabyBeef {
             = "About Me must be between 3 and 45 characters")
     @Column(name = "name", nullable = false)
     private String name;
-    @NotBlank(message = "Nome não pode estar em branco")
-    @NotNull(message = "Nome não pode ser nulo")
+    @NotBlank(message = "Especialidade não pode estar em branco")
+    @NotNull(message = "Especialidade não pode ser nulo")
     @Size(min = 6, max = 10, message
             = "About Me must be between 6 and 10 characters")
     @Column(name = "specialty", nullable = false)
