@@ -6,13 +6,11 @@ create database take_fast;
 
 desc baby_beef;
 
-select * from baby_beef;
+select * from baby_beef order by specialty;
 
 select id, created, disponibility, name, specialty, update_disponibility, value from baby_beef where specialty = 'Principal';
 
-select id, created, disponibility, name, specialty, update_disponibility, value from baby_beef where specialty = 'Entrada';
-
-update baby_beef set disponibility = true where id = '1';
+update baby_beef set disponibility = 'Sim' where id = '1';
 
 delete from baby_beef where id = 1;
 
@@ -21,20 +19,15 @@ delete from baby_beef where id = 1;
 curl --location --request POST 'http://localhost:8080/takeFast/create/babyBeef' \
 --header 'Content-Type: application/json' \
 --data-raw '{
-"name": "Rolinho+De+Goiaba",
-"value": 5.88
+"name": "Rolinho de Carne",
+"specialty": "Entrada",
+"value": 5.90
 }'
 
-curl --location --request GET 'http://localhost:8080/takeFast/retrieve/babyBeef' \
+curl --location --request GET 'http://localhost:8080/takeFast/retrieve/babyBeef?specialty=Principal&disponibility=Sim' \
 --header 'Content-Type: application/json'
 
 curl --location --request GET 'http://localhost:8080/takeFast/babyBeef' \
---header 'Content-Type: application/json'
-
-curl --location --request PUT 'http://localhost:8080/takeFast/update/disponibility/babyBeef?name=Rolinho De Goiaba&disponibility=Sim' \
---header 'Content-Type: application/json'
-
-curl --location --request PUT 'http://localhost:8080/takeFast/update/value/babyBeef?value=8.50&name=Rolinho De Goiaba' \
 --header 'Content-Type: application/json'
 
 curl --location --request POST 'http://localhost:8080/takeFast/calculate' \
@@ -54,17 +47,18 @@ curl --location --request POST 'http://localhost:8080/takeFast/calculate' \
 },
 {
 "name": "Rolinho",
-"value": "10.55",
+"value": "10.50",
 "qtde": 2,
 "table": 1
 }
 ]'
 
-curl --location --request GET 'http://localhost:8080/takefast'
+curl --location --request PUT 'http://localhost:8080/takeFast/update/disponibility/babyBeef?name=Rolinho De Goiaba&disponibility=Não' \
+--header 'Content-Type: application/json'
 
-curl --location --request POST 'http://localhost:8080/takefast/partner?partner=babybeef&user=root&password=root'
+curl --location --request PUT 'http://localhost:8080/takeFast/update/value/babyBeef?value=8.50&name=Rolinho De Goiaba' \
+--header 'Content-Type: application/json'
+
+curl --location --request GET 'http://localhost:8080/takefast/babybeef'
 
 -------------------
-
-
-
