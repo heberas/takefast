@@ -70,14 +70,16 @@
                         <th>Especialidade</th>
                         <th>Valor</th>
                         <th>Disponibilidade</th>
+                        <th>Atualização da Disponibilidade</th>
                     </tr>
                     </thead>
                     <tbody>
                     <tr th:each="d : ${listaEspecialidade}">
                         <td th:text="${d.name}">Nome</td>
                         <td th:text=${d.specialty}>Especialidade</td>
-                        <td th:text="${d.value}">Valor</td>
+                        <td th:text="|R$ ${{d.value}}|">Valor</td>
                         <td th:text=${d.disponibility}>Disponibilidade</td>
+                        <td th:text="${#temporals.format(d.updateDisponibility, 'dd/MM/yyyy HH:mm:ss')}">2017/08/14</td>
                         <td colspan="2">
                             <a class="btn btn-warning" href="/takefast/atualizar"
                                role="button">
