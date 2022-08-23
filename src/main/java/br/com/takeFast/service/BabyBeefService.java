@@ -127,7 +127,7 @@ public class BabyBeefService {
                 return HttpStatus.NOT_FOUND;
             }
             babyBeefRepository.updateDisponibilityById(disponibility, id, update_disponibility);
-        } catch (IncorrectResultSizeDataAccessException ex) {
+        } catch (Exception ex) {
             logger.info("Existe duplicidade de nome de item, portanto existem dois ou mais id");
             throw ex;
         }

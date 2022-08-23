@@ -3,6 +3,7 @@ package br.com.takeFast.controller;
 import br.com.takeFast.model.BabyBeef;
 import br.com.takeFast.service.BabyBeefService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -76,11 +77,14 @@ public class ThymeleafController {
     @PostMapping("/update/disponibility")
     public String atualizarDisponibilidade(@RequestParam(required = true) String name, @RequestParam(required = true) Boolean disponibility, RedirectAttributes attr) {
         try {
-            babyBeefService.updateDisponibilityBabyBeef(name, disponibility);
+            if (babyBeefService.updateDisponibilityBabyBeef(name, disponibility) == HttpStatus.NOT_FOUND) {
+                attr.addFlashAttribute("fail", "Item não encontrado para ser atualizado.");
+                return "redirect:/takefast/atualizar";
+            };
             attr.addFlashAttribute("success", "Atualizado com sucesso.");
             return "redirect:/takefast/atualizar";
         } catch (Exception ex) {
-            attr.addFlashAttribute("fail", "Não foi atualizado.");
+            attr.addFlashAttribute("fail", "Item não encontrado para ser atualizado.");
             return "redirect:/takefast/atualizar";
         }
     }
