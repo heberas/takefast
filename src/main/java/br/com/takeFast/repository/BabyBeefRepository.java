@@ -13,7 +13,7 @@ import java.util.List;
 public interface BabyBeefRepository extends JpaRepository<BabyBeef, Long> {
 
     // UsandoNativeQuery
-    @Query(value = "select id from baby_beef p where p.name = :name", nativeQuery = true)
+    @Query(value = "select id from baby_beef p where p.name like %:name%", nativeQuery = true)
     Long findByIdWhereName(String name);
 
     @Query(value = "select * from baby_beef order by specialty" , nativeQuery = true)

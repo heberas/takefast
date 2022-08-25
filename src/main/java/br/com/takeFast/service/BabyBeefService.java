@@ -36,7 +36,7 @@ public class BabyBeefService {
 
     public BabyBeef createBabyBeef(@Valid BabyBeef babyBeef) {
 
-        babyBeef.setName(babyBeef.getName().replace(" ", "+"));
+        babyBeef.setName(babyBeef.getName().trim());
         babyBeef.setCreated(LocalDateTime.now());
         babyBeef.setDisponibility("Sim");
         babyBeef.setUpdateDisponibility(LocalDateTime.now());
@@ -54,7 +54,7 @@ public class BabyBeefService {
                 babyBeef.setValue(toRoundCurrency(l.getValue()));
                 babyBeef.setCreated(l.getCreated());
                 babyBeef.setDisponibility(l.getDisponibility());
-                babyBeef.setName(l.getName().replace("+", " "));
+                babyBeef.setName(l.getName().trim());
                 babyBeef.setSpecialty(l.getSpecialty());
                 babyBeef.setUpdateDisponibility(l.getUpdateDisponibility());
                 list.add(babyBeef);
@@ -71,7 +71,7 @@ public class BabyBeefService {
                 babyBeef.setValue(toRoundCurrency(l.getValue()));
                 babyBeef.setCreated(l.getCreated());
                 babyBeef.setDisponibility(l.getDisponibility());
-                babyBeef.setName(l.getName().replace("+", " "));
+                babyBeef.setName(l.getName().trim());
                 babyBeef.setSpecialty(l.getSpecialty());
                 babyBeef.setUpdateDisponibility(l.getUpdateDisponibility());
                 list.add(babyBeef);
@@ -89,7 +89,7 @@ public class BabyBeefService {
             babyBeef.setValue(toRoundCurrency(l.getValue()));
             babyBeef.setCreated(l.getCreated());
             babyBeef.setDisponibility(l.getDisponibility());
-            babyBeef.setName(l.getName().replace("+", " "));
+            babyBeef.setName(l.getName().trim());
             babyBeef.setSpecialty(l.getSpecialty());
             babyBeef.setUpdateDisponibility(l.getUpdateDisponibility());
             list.add(babyBeef);
@@ -108,7 +108,7 @@ public class BabyBeefService {
             babyBeef.setValue(toRoundCurrency(l.getValue()));
             babyBeef.setCreated(l.getCreated());
             babyBeef.setDisponibility(l.getDisponibility());
-            babyBeef.setName(l.getName().replace("+", " "));
+            babyBeef.setName(l.getName().trim());
             babyBeef.setSpecialty(l.getSpecialty());
             babyBeef.setUpdateDisponibility(l.getUpdateDisponibility());
             list.add(babyBeef);
@@ -122,7 +122,7 @@ public class BabyBeefService {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
             LocalDateTime update_disponibility = LocalDateTime.parse(LocalDateTime.now().format(formatter), formatter);
 
-            Long id = babyBeefRepository.findByIdWhereName(name.replace(" ", "+"));
+            Long id = babyBeefRepository.findByIdWhereName(name.trim());
             if (id == null) {
                 logger.info("Nome de item não encontrado, portanto id nulo");
                 return HttpStatus.NOT_FOUND;
@@ -137,7 +137,7 @@ public class BabyBeefService {
 
     public HttpStatus updateValueBabyBeef(Double value, String name) {
         try {
-            Long id = babyBeefRepository.findByIdWhereName(name.replace(" ", "+"));
+            Long id = babyBeefRepository.findByIdWhereName(name.trim());
             if (id == null) {
                 logger.info("Nome de item não encontrado, portanto id nulo");
                 return HttpStatus.NOT_FOUND;
@@ -152,7 +152,7 @@ public class BabyBeefService {
 
     public HttpStatus excluirItem(String name) {
         try {
-            Long id = babyBeefRepository.findByIdWhereName(name.replace(" ", "+"));
+            Long id = babyBeefRepository.findByIdWhereName(name.trim());
             if (id == null) {
                 logger.info("Nome de item não encontrado, portanto id nulo");
                 return HttpStatus.NOT_FOUND;
