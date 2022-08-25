@@ -10,6 +10,8 @@ select * from baby_beef order by specialty;
 
 select id, created, disponibility, name, specialty, update_disponibility, value from baby_beef where specialty = 'Principal';
 
+select id from baby_beef p where p.name like '%Rolinho+de+Goiaba%';
+
 update baby_beef set disponibility = 'Sim' where id = '1';
 
 delete from baby_beef where id = 1;
