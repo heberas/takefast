@@ -28,4 +28,9 @@ public interface BabyBeefRepository extends JpaRepository<BabyBeef, Long> {
     @Modifying
     @Query(value = "update baby_beef set value = :value where id = :id", nativeQuery = true)
     void updateValueById(BigDecimal value, Long id);
+
+    @Transactional
+    @Modifying
+    @Query(value = "delete from baby_beef where id = :id", nativeQuery = true)
+    void deleteById(Long id);
 }

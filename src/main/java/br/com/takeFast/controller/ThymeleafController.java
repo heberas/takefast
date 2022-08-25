@@ -7,13 +7,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-
-import javax.validation.Valid;
 
 
 @Controller
@@ -107,6 +102,26 @@ public class ThymeleafController {
         } catch (Exception ex) {
             attr.addFlashAttribute("failValue", "Item não atualizado.");
             return "redirect:/takefast/atualizar";
+        }
+    }
+
+    @GetMapping("/excluir")
+    public String excluir(BabyBeef babyBeef) {
+        return "/babybeef/excluir";
+    }
+
+    @PostMapping("/excluir/item")
+    public String excluirItem(@RequestParam(required = true) String name, RedirectAttributes attr) {
+        try {
+            if (babyBeefService.excluirItem(name) == HttpStatus.NOT_FOUND) {
+                attr.addFlashAttribute("failDelete", "Item não encontrado para ser excluído.");
+                return "redirect:/takefast/excluir";
+            };
+            attr.addFlashAttribute("successDelete", "Excluído com sucesso.");
+            return "redirect:/takefast/excluir";
+        } catch (Exception ex) {
+            attr.addFlashAttribute("failDelete", "Item não excluído.");
+            return "redirect:/takefast/excluir";
         }
     }
 }

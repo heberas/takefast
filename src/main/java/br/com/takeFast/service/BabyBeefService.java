@@ -124,7 +124,7 @@ public class BabyBeefService {
 
             Long id = babyBeefRepository.findByIdWhereName(name.replace(" ", "+"));
             if (id == null) {
-                logger.info("Nome de item nao encontrado, portanto id nulo");
+                logger.info("Nome de item não encontrado, portanto id nulo");
                 return HttpStatus.NOT_FOUND;
             }
             babyBeefRepository.updateDisponibilityById(disponibility, id, update_disponibility);
@@ -139,10 +139,25 @@ public class BabyBeefService {
         try {
             Long id = babyBeefRepository.findByIdWhereName(name.replace(" ", "+"));
             if (id == null) {
-                logger.info("Nome de item nao encontrado, portanto id nulo");
+                logger.info("Nome de item não encontrado, portanto id nulo");
                 return HttpStatus.NOT_FOUND;
             }
             babyBeefRepository.updateValueById(toRoundCurrency(new BigDecimal(value, MathContext.DECIMAL64)), id);
+        } catch (IncorrectResultSizeDataAccessException ex) {
+            logger.info("Existe duplicidade de nome de item, portanto existem dois ou mais id");
+            throw ex;
+        }
+        return HttpStatus.OK;
+    }
+
+    public HttpStatus excluirItem(String name) {
+        try {
+            Long id = babyBeefRepository.findByIdWhereName(name.replace(" ", "+"));
+            if (id == null) {
+                logger.info("Nome de item não encontrado, portanto id nulo");
+                return HttpStatus.NOT_FOUND;
+            }
+            babyBeefRepository.deleteById(id);
         } catch (IncorrectResultSizeDataAccessException ex) {
             logger.info("Existe duplicidade de nome de item, portanto existem dois ou mais id");
             throw ex;
