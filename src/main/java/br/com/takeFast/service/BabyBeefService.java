@@ -47,7 +47,8 @@ public class BabyBeefService {
 
     public List<BabyBeef> retrieveBabyBeefClient(String specialty, String disponibility) {
         if (specialty.isEmpty() || specialty == null) {
-            List<BabyBeef> listFiltered = babyBeefRepository.retrieveOrderBySpecialty().stream().filter(t -> t.getDisponibility().equals(disponibility)).collect(Collectors.toList());
+            List<BabyBeef> listFiltered = babyBeefRepository.retrieveOrderBySpecialty().stream().filter(t -> t.getDisponibility().equals(disponibility))
+                    .collect(Collectors.toList());
             List<BabyBeef> list = new ArrayList<>();
             listFiltered.forEach(l -> {
                 BabyBeef babyBeef = new BabyBeef();
@@ -62,6 +63,27 @@ public class BabyBeefService {
             });
             return list;
         }
+
+        //TODO (Filtrando parâmetro com allMatch em lista dentro de Objeto Lista)
+        //List<TripDto> tripsFilteredBySeatsAvailable = new ArrayList<>();
+        //trips.forEach(l -> {
+            //if (l.getParts().stream().allMatch(t -> t.getAvailableSeats() != 0)) {
+                //TripDto tripsEach = new TripDto();
+                //tripsEach.setFrom(l.getFrom());
+                //tripsEach.setTo(l.getTo());
+                //tripsEach.setType(l.getType());
+                //tripsEach.setPrice(l.getPrice());
+                //tripsEach.setReferencePrice(l.getReferencePrice());
+                //tripsEach.setOriginalPrice(l.getOriginalPrice());
+                //tripsEach.setWaitingTime(l.getWaitingTime());
+                //tripsEach.setDuration(l.getDuration());
+                //tripsEach.setParts(l.getParts());
+                //tripsFilteredBySeatsAvailable.add(tripsEach);
+            //};
+
+        //});
+        //return tripsFilteredBySeatsAvailable;
+
 
         if (disponibility == null) {
             List<BabyBeef> listFiltered = babyBeefRepository.retrieveOrderBySpecialty().stream().filter(t -> t.getSpecialty().equals(specialty)).collect(Collectors.toList());
