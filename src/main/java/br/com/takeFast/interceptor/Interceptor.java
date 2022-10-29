@@ -20,7 +20,7 @@ public class Interceptor extends HandlerInterceptorAdapter {
         boolean flag = featureFlag;
         Double value = Double.valueOf(request.getParameter("value"));
         String query = request.getQueryString();
-        if (flag == true && (value == 0.00 || query.contains("0.00"))) {
+        if (flag && (value == 0.00 || query.contains("0.00"))) {
             return false;
         }
         return true;
