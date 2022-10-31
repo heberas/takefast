@@ -19,7 +19,7 @@ public class Interceptor extends HandlerInterceptorAdapter {
             HttpServletResponse response,
             Object handler) throws Exception {
 
-        if (featureFlag == null) {
+        if (featureFlag) {
             return true;
         }
 
