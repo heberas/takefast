@@ -12,6 +12,7 @@ public class Interceptor extends HandlerInterceptorAdapter {
 
     @Value("${interceptor.value.enabled}")
     private Boolean featureFlag;
+    private static final String CONSTANT = "0.00";
 
     @Override
     public boolean preHandle(
@@ -28,7 +29,7 @@ public class Interceptor extends HandlerInterceptorAdapter {
         String query = request.getQueryString();
 
 
-        if (flag && (value == 0.00 || query.contains("0.00"))) {
+        if (flag && (value == 0.00 || query.contains(CONSTANT))) {
             return false;
         }
         return true;
