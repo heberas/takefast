@@ -13,6 +13,7 @@ public class Interceptor extends HandlerInterceptorAdapter {
     @Value("${interceptor.value.enabled}")
     private Boolean featureFlag;
     private static final String CONSTANT = "0.00";
+    private static final String VALUE = "value";
 
     @Override
     public boolean preHandle(
@@ -20,19 +21,11 @@ public class Interceptor extends HandlerInterceptorAdapter {
             HttpServletResponse response,
             Object handler) throws Exception {
 
-        if (featureFlag) {
+        if (featureFlag == null) {
             return true;
         }
 
-        boolean flag = featureFlag;
-        Double value = Double.valueOf(request.getParameter("value"));
-        String query = request.getQueryString();
-
-
-        if (flag && (value == 0.00 || query.contains(CONSTANT))) {
-            return false;
-        }
-        return true;
+        return !(featureFlag && (Double.valueOf(request.getParameter(VALUE)) == 0.00 || request.getQueryString().contains(CONSTANT)));
     }
 }
 
