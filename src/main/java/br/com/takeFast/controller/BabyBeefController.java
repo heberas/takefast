@@ -61,11 +61,12 @@ public class BabyBeefController {
 
     @ApiOperation(value = "Getting for Client true")
     @GetMapping("/retrieve/babyBeef/pagination")
-    public List<BabyBeef> paginationRetrieveBabyBeefClientTrue(@RequestParam(required = true) String specialty, @RequestParam(required = false) String disponibility,
+    public List<BabyBeef> retrieveBabyBeefClientTruePaginated(@RequestParam(required = true) String specialty, @RequestParam(required = false) String disponibility,
                                                                                @RequestParam(value = "page", required = false, defaultValue = "0") int page,
                                                                                @RequestParam(value = "size", required = false, defaultValue = "5") int size) {
 
-        return babyBeefService.paginationSpecialty(specialty, disponibility, page, size);
+        return babyBeefService.retrieveBabyBeefClientPaginated(specialty, disponibility, page, size);
+        // TODO(Retornando objeto Page<BabyBeef>
         // return babyBeefService.paginationSpecialty(specialty, disponibility, page);
     }
 

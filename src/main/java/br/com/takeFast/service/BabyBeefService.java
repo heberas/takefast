@@ -216,7 +216,7 @@ public class BabyBeefService {
         return value.setScale(2, RoundingMode.HALF_EVEN);
     }
 
-    public List<BabyBeef> paginationSpecialty(String specialty, String disponibility, int page, int size) {
+    public List<BabyBeef> retrieveBabyBeefClientPaginated(String specialty, String disponibility, int page, int size) {
         if (specialty.isEmpty() || specialty == null) {
             List<BabyBeef> listFiltered = paginationRepository.findAllBySpecialty(PageRequest.of(page, size)).stream().filter(t -> t.getDisponibility().equals(disponibility))
                     .collect(Collectors.toList());
@@ -232,6 +232,7 @@ public class BabyBeefService {
                 list.add(babyBeef);
 
             });
+            // TODO(convertendo lista em objeto Page)
             // Page<BabyBeef> pages = new PageImpl<BabyBeef>(list, (PageRequest.of(page, 5)), list.size());
             // return pages;
             return list;
