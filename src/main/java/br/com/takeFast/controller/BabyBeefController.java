@@ -15,6 +15,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
 import javax.management.relation.RoleInfoNotFoundException;
 import javax.validation.Valid;
 import java.math.BigDecimal;
@@ -57,6 +58,17 @@ public class BabyBeefController {
 
         return new ResponseEntity<List<BabyBeef>>(babyBeefService.retrieveBabyBeefClient(specialty, disponibility), new HttpHeaders(), HttpStatus.OK);
     }
+
+    @ApiOperation(value = "Getting for Client true")
+    @GetMapping("/retrieve/babyBeef/pagination")
+    public List<BabyBeef> paginationRetrieveBabyBeefClientTrue(@RequestParam(required = true) String specialty, @RequestParam(required = false) String disponibility,
+                                                                               @RequestParam(value = "page", required = false, defaultValue = "0") int page,
+                                                                               @RequestParam(value = "size", required = false, defaultValue = "5") int size) {
+
+        return babyBeefService.paginationSpecialty(specialty, disponibility, page, size);
+        // return babyBeefService.paginationSpecialty(specialty, disponibility, page);
+    }
+
 
     @ApiOperation(value = "Getting for Partner")
     @GetMapping("/babyBeef")
