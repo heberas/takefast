@@ -60,7 +60,7 @@ public class BabyBeefController {
     }
 
     @ApiOperation(value = "Getting for Client true")
-    @GetMapping("/retrieve/babyBeef/pagination")
+    @GetMapping("/retrieve/babyBeef/paginated")
     public List<BabyBeef> retrieveBabyBeefClientTruePaginated(@RequestParam(required = true) String specialty, @RequestParam(required = false) String disponibility,
                                                                                @RequestParam(value = "page", required = false, defaultValue = "0") int page,
                                                                                @RequestParam(value = "size", required = false, defaultValue = "5") int size) {
