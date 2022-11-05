@@ -59,7 +59,7 @@ public class BabyBeefController {
         return new ResponseEntity<List<BabyBeef>>(babyBeefService.retrieveBabyBeefClient(specialty, disponibility), new HttpHeaders(), HttpStatus.OK);
     }
 
-    @ApiOperation(value = "Getting for Client true")
+    @ApiOperation(value = "Getting for Client true paginated")
     @GetMapping("/retrieve/babyBeef/paginated")
     public List<BabyBeef> retrieveBabyBeefClientTruePaginated(@RequestParam(required = true) String specialty, @RequestParam(required = false) String disponibility,
                                                                                @RequestParam(value = "page", required = false, defaultValue = "0") int page,
