@@ -3,6 +3,7 @@ package br.com.takeFast.controller;
 import br.com.takeFast.model.BabyBeef;
 import br.com.takeFast.service.BabyBeefService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
@@ -39,14 +40,14 @@ public class ThymeleafController {
     }
 
     @GetMapping("/listar")
-    public String listaEspecialidade(ModelMap model, @RequestParam(required = true) String specialty, @RequestParam(required = false) String disponibility) {
-        model.addAttribute("listaEspecialidade", babyBeefService.retrieveBabyBeefClient(specialty, disponibility));
+    public String listaEspecialidade(ModelMap model, @RequestParam(required = true) String specialty, @RequestParam(required = false) String disponibility, Pageable pageable) {
+        model.addAttribute("listaEspecialidade", babyBeefService.retrieveBabyBeefClient(specialty, disponibility, pageable));
         return "/babybeef/listaEspecialidade";
     }
 
     @GetMapping("/lista")
-    public String listaBabybeef(ModelMap model) {
-        model.addAttribute("listaBabybeef", babyBeefService.retrieveBabyBeefPartner());
+    public String listaBabybeef(ModelMap model, Pageable pageable) {
+        model.addAttribute("listaBabybeef", babyBeefService.retrieveBabyBeefPartner(pageable));
         return "/babybeef/listaBabybeef";
     }
 

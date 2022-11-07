@@ -11,6 +11,10 @@ import io.swagger.annotations.ApiResponses;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -54,28 +58,26 @@ public class BabyBeefController {
 
     @ApiOperation(value = "Getting for Client true")
     @GetMapping("/retrieve/babyBeef")
-    public ResponseEntity<List<BabyBeef>> retrieveBabyBeefClientTrue(@RequestParam(required = true) String specialty, @RequestParam(required = false) String disponibility) {
+    public ResponseEntity<List<BabyBeef>> retrieveBabyBeefClientTrue(@RequestParam(required = true) String specialty, @RequestParam(required = false) String disponibility,
+                                                                     @PageableDefault(sort = "value", direction = Sort.Direction.ASC, page = 0, size = 100) Pageable pageable) {
 
-        return new ResponseEntity<List<BabyBeef>>(babyBeefService.retrieveBabyBeefClient(specialty, disponibility), new HttpHeaders(), HttpStatus.OK);
+        return new ResponseEntity<List<BabyBeef>>(babyBeefService.retrieveBabyBeefClient(specialty, disponibility, pageable), new HttpHeaders(), HttpStatus.OK);
     }
 
     @ApiOperation(value = "Getting for Client true paginated")
     @GetMapping("/retrieve/babyBeef/paginated")
-    public List<BabyBeef> retrieveBabyBeefClientTruePaginated(@RequestParam(required = true) String specialty, @RequestParam(required = false) String disponibility,
-                                                                               @RequestParam(value = "page", required = false, defaultValue = "0") int page,
-                                                                               @RequestParam(value = "size", required = false, defaultValue = "5") int size) {
+    public Page<BabyBeef> retrieveBabyBeefClientTruePaginated(@RequestParam(required = true) String specialty, @RequestParam(required = false) String disponibility,
+                                                              @PageableDefault(sort = "value", direction = Sort.Direction.ASC, page = 0, size = 100) Pageable pageable) {
 
-        return babyBeefService.retrieveBabyBeefClientPaginated(specialty, disponibility, page, size);
-        // TODO(Retornando objeto Page<BabyBeef>
-        // return babyBeefService.paginationSpecialty(specialty, disponibility, page);
+        return babyBeefService.retrieveBabyBeefClientPaginated(specialty, disponibility, pageable);
     }
 
 
     @ApiOperation(value = "Getting for Partner")
     @GetMapping("/babyBeef")
-    public ResponseEntity<List<BabyBeef>> retrieveBabyBeefPartner() {
+    public ResponseEntity<List<BabyBeef>> retrieveBabyBeefPartner(@PageableDefault(sort = "value", direction = Sort.Direction.ASC, page = 0, size = 100) Pageable pageable) {
 
-        return new ResponseEntity<List<BabyBeef>>(babyBeefService.retrieveBabyBeefPartner(), new HttpHeaders(), HttpStatus.OK);
+        return new ResponseEntity<List<BabyBeef>>(babyBeefService.retrieveBabyBeefPartner(pageable), new HttpHeaders(), HttpStatus.OK);
     }
 
     @ApiOperation(value = "Updating disponibility for Partner")
