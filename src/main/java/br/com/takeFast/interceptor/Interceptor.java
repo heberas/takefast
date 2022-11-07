@@ -10,7 +10,7 @@ import javax.servlet.http.HttpServletResponse;
 @Component
 public class Interceptor extends HandlerInterceptorAdapter {
 
-    @Value("${interceptor.value.enabled}")
+    @Value("${interceptor.value.enabled:true}")
     private Boolean featureFlag;
     private static final String CONSTANT = "0.00";
     private static final String VALUE = "value";
