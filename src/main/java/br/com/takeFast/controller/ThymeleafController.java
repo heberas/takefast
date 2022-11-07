@@ -4,6 +4,8 @@ import br.com.takeFast.model.BabyBeef;
 import br.com.takeFast.service.BabyBeefService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
@@ -46,7 +48,7 @@ public class ThymeleafController {
     }
 
     @GetMapping("/lista")
-    public String listaBabybeef(ModelMap model, Pageable pageable) {
+    public String listaBabybeef(ModelMap model, @PageableDefault(sort = "value", direction = Sort.Direction.ASC, page = 0, size = 100) Pageable pageable) {
         model.addAttribute("listaBabybeef", babyBeefService.retrieveBabyBeefPartner(pageable));
         return "/babybeef/listaBabybeef";
     }

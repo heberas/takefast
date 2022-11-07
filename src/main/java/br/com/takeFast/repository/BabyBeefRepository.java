@@ -18,7 +18,7 @@ public interface BabyBeefRepository extends JpaRepository<BabyBeef, Long> {
     Long findByIdWhereName(String name);
 
     @Query(value = "select * from baby_beef order by specialty" , nativeQuery = true)
-    List<BabyBeef> retrieveOrderBySpecialty(Pageable pageable);
+    List<BabyBeef> retrieveOrderBySpecialty();
 
     @Transactional
     @Modifying

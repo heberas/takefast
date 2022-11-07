@@ -55,7 +55,7 @@ public class BabyBeefService {
 
     public List<BabyBeef> retrieveBabyBeefClient(String specialty, String disponibility, Pageable pageable) {
         if (specialty.isEmpty() || specialty == null) {
-            List<BabyBeef> listFiltered = babyBeefRepository.retrieveOrderBySpecialty(pageable).stream().filter(t -> t.getDisponibility().equals(disponibility))
+            List<BabyBeef> listFiltered = babyBeefRepository.retrieveOrderBySpecialty().stream().filter(t -> t.getDisponibility().equals(disponibility))
                     .collect(Collectors.toList());
             List<BabyBeef> list = new ArrayList<>();
             listFiltered.forEach(l -> {
@@ -69,7 +69,12 @@ public class BabyBeefService {
                 list.add(babyBeef);
 
             });
-            return list;
+
+            final int START = pageable.getPageNumber();
+            final int END = Math.min((START + pageable.getPageSize()), list.size());
+
+            Page<BabyBeef> listBabybeef = new PageImpl<>(list.subList(validateSize(list.size(), START), validateSize(list.size(), END)), pageable, list.size());
+            return listBabybeef.getContent();
         }
 
         //TODO (Filtrando parâmetro com allMatch em lista dentro de Objeto Lista)
@@ -94,7 +99,7 @@ public class BabyBeefService {
 
 
         if (disponibility == null) {
-            List<BabyBeef> listFiltered = babyBeefRepository.retrieveOrderBySpecialty(pageable).stream().filter(t -> t.getSpecialty().equals(specialty)).collect(Collectors.toList());
+            List<BabyBeef> listFiltered = babyBeefRepository.retrieveOrderBySpecialty().stream().filter(t -> t.getSpecialty().equals(specialty)).collect(Collectors.toList());
             List<BabyBeef> list = new ArrayList<>();
             listFiltered.forEach(l -> {
                 BabyBeef babyBeef = new BabyBeef();
@@ -107,10 +112,14 @@ public class BabyBeefService {
                 list.add(babyBeef);
 
             });
-            return list;
+            final int START = pageable.getPageNumber();
+            final int END = Math.min((START + pageable.getPageSize()), list.size());
+
+            Page<BabyBeef> listBabybeef = new PageImpl<>(list.subList(validateSize(list.size(), START), validateSize(list.size(), END)), pageable, list.size());
+            return listBabybeef.getContent();
         }
 
-        List<BabyBeef> listFilteredForSpecialty = babyBeefRepository.retrieveOrderBySpecialty(pageable).stream().filter(s -> s.getSpecialty().equals(specialty)).collect(Collectors.toList());
+        List<BabyBeef> listFilteredForSpecialty = babyBeefRepository.retrieveOrderBySpecialty().stream().filter(s -> s.getSpecialty().equals(specialty)).collect(Collectors.toList());
         List<BabyBeef> listFilteredForTrue = listFilteredForSpecialty.stream().filter(d -> d.getDisponibility().equals(disponibility)).collect(Collectors.toList());
 
         List<BabyBeef> list = new ArrayList<>();
@@ -125,12 +134,16 @@ public class BabyBeefService {
             list.add(babyBeef);
 
         });
-        return list;
+        final int START = pageable.getPageNumber();
+        final int END = Math.min((START + pageable.getPageSize()), list.size());
+
+        Page<BabyBeef> listBabybeef = new PageImpl<>(list.subList(validateSize(list.size(), START), validateSize(list.size(), END)), pageable, list.size());
+        return listBabybeef.getContent();
     }
 
     public List<BabyBeef> retrieveBabyBeefPartner(Pageable pageable) {
 
-        List<BabyBeef> response = babyBeefRepository.retrieveOrderBySpecialty(pageable);
+        List<BabyBeef> response = babyBeefRepository.retrieveOrderBySpecialty();
 
         List<BabyBeef> list = new ArrayList<>();
         response.forEach(l -> {
@@ -144,7 +157,11 @@ public class BabyBeefService {
             list.add(babyBeef);
 
         });
-        return list;
+        final int START = pageable.getPageNumber();
+        final int END = Math.min((START + pageable.getPageSize()), list.size());
+
+        Page<BabyBeef> listBabybeef = new PageImpl<>(list.subList(validateSize(list.size(), START), validateSize(list.size(), END)), pageable, list.size());
+        return listBabybeef.getContent();
     }
 
     public HttpStatus updateDisponibilityBabyBeef(String name, String disponibility) {
@@ -297,5 +314,10 @@ public class BabyBeefService {
         });
         Page<BabyBeef> pages = new PageImpl<BabyBeef>(list, (pageable), list.size());
         return pages;
+    }
+
+    private int validateSize(int initial, int ending) {
+        if (initial < ending) return initial;
+        return ending;
     }
 }
