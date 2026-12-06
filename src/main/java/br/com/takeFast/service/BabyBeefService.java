@@ -5,6 +5,8 @@ import br.com.takeFast.repository.BabyBeefRepository;
 import br.com.takeFast.repository.PaginationRepository;
 import ch.qos.logback.classic.Logger;
 import com.github.dozermapper.core.DozerBeanMapperBuilder;
+import jakarta.persistence.EntityManager;
+import jakarta.validation.Valid;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.IncorrectResultSizeDataAccessException;
@@ -13,12 +15,8 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-
-import javax.persistence.EntityManager;
-import javax.validation.Valid;
 import java.math.BigDecimal;
 import java.math.MathContext;
-import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -232,7 +230,7 @@ public class BabyBeefService {
     }
 
     public static BigDecimal toRoundCurrency(BigDecimal value) {
-        return value.setScale(2, RoundingMode.HALF_EVEN);
+        return value.setScale(2);
     }
 
     public Page<BabyBeef> retrieveBabyBeefClientPaginated(String specialty, String disponibility, Pageable pageable) {

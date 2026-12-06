@@ -1,18 +1,21 @@
+
 package br.com.takeFast.interceptor;
 
+import org.springframework.context.annotation.Configuration;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
-@Component
-public class InterceptorConfig extends WebMvcConfigurerAdapter {
+@Configuration
+public class InterceptorConfig implements WebMvcConfigurer {
 
     @Autowired
     private Interceptor interceptor;
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        registry.addInterceptor(interceptor).addPathPatterns("/takeFast/update/value/babyBeef");
+
+        registry.addInterceptor(interceptor)
+                .addPathPatterns("/takeFast/update/value/babyBeef");
     }
 }

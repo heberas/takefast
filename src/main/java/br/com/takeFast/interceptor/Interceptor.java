@@ -1,17 +1,19 @@
+
 package br.com.takeFast.interceptor;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-import org.springframework.web.servlet.handler.HandlerInterceptorAdapter;
+import org.springframework.web.servlet.HandlerInterceptor;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 @Component
-public class Interceptor extends HandlerInterceptorAdapter {
+public class Interceptor implements HandlerInterceptor {
 
     @Value("${interceptor.value.enabled:true}")
     private Boolean featureFlag;
+
     private static final String CONSTANT = "0.00";
     private static final String VALUE = "value";
 
@@ -21,11 +23,19 @@ public class Interceptor extends HandlerInterceptorAdapter {
             HttpServletResponse response,
             Object handler) throws Exception {
 
-        if (featureFlag == null) {
+        if (!Boolean.TRUE.equals(featureFlag)) {
             return true;
         }
 
-        return !(featureFlag && (Double.valueOf(request.getParameter(VALUE)) == 0.00 || request.getQueryString().contains(CONSTANT)));
+        String parameterValue = request.getParameter(VALUE);
+        String queryString = request.getQueryString();
+
+        boolean zeroValue = parameterValue != null
+                && Double.parseDouble(parameterValue) == 0.00;
+
+        boolean containsConstant = queryString != null
+                && queryString.contains(CONSTANT);
+
+        return !(zeroValue || containsConstant);
     }
 }
-
