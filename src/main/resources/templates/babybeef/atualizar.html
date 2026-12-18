@@ -1,9 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt" xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:th="http://www.thymeleaf.org"
->
+      xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Babybeef</title>
+    <title>TakeFast</title>
     <meta charset="UTF-8"/>
     <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
@@ -26,8 +25,8 @@
                 <button type="button" class="btn btn-light navbar-toggle pull-left">
                     <i class=""></i>
                 </button>
-                <a class="navbar-brand navbar-toggle pull-left text-danger" href="/takefast/babybeef">
-                    <strong><em>Restaurante/Churrascaria Babybeef</em></strong>
+                <a class="navbar-brand navbar-toggle pull-left text-dark" href="/takefast/babybeef">
+                    <strong><em>Restaurante/Churrascaria TakeFast</em></strong>
                 </a>
             </div>
         </div>
@@ -39,8 +38,8 @@
     <aside>
         <nav class="sidebar sidebar-open">
             <ul class="nav nav-pills">
-                <li class="nav-item"><a class="nav-link " href="/"> <i
-                        class="oi oi-menu"></i> <span>Menu</span>
+                <li class="nav-item"><a class="nav-link" href="/">
+                    <i class="oi oi-menu"></i> <span>Menu</span>
                 </a></li>
             </ul>
         </nav>
@@ -49,112 +48,153 @@
     <section class="layout-content">
 
         <nav class="navbar navbar-expand-md bg-light">
-            <div class="collapse navbar-collapse" id="navbarsExampleDefault">
-                <ul class="navbar-nav mr-auto">
-                    <li class="nav-item active">
-                        <i class="oi oi-caret-right"></i>
-                        <span></span>
-                    </li>
-                </ul>
+            <div class="d-flex align-items-center w-100">
                 <a class="btn btn-primary btn-md" href="/takefast/babybeef" role="button">
-                    <span class="" title="Voltar" aria-hidden="true"></span> <i class="oi oi-arrow-thick-left"></i>
+                    <i class="oi oi-arrow-thick-left"></i>
                     <span>Voltar</span>
                 </a>
             </div>
         </nav>
 
-        <div class="container" id="cadastro">
-            <div th:replace="babybeef/alertDisponibility"></div>
-            <form th:action="@{/takefast/update/disponibility}" th:object="${babyBeef}" method="POST">
-                <div class="form-row">
-                    <div class="form-group col-md-6">
-                        <label for="name">Atualizar Disponibilidade</label>
-                        <input type="text" class="form-control" id="name"
-                               placeholder="Nome" autofocus="autofocus" th:field="*{name}"/>
-                        <select name="Disponibility" id="Disponibility" th:field="*{disponibility}">
-                            <option value="Sim">Disponível</option>
-                            <option value="Não">Indisponível</option>
+        <div class="container mt-4">
+
+            <!-- Mensagens de feedback -->
+            <div th:if="${successDisponibility}" class="alert alert-success" th:text="${successDisponibility}"></div>
+            <div th:if="${failDisponibility}" class="alert alert-danger" th:text="${failDisponibility}"></div>
+            <div th:if="${successValue}" class="alert alert-success" th:text="${successValue}"></div>
+            <div th:if="${failValue}" class="alert alert-danger" th:text="${failValue}"></div>
+
+            <!-- Atualizar Disponibilidade -->
+            <div class="mb-4">
+                <p class="mb-1"><strong>Atualizar Disponibilidade</strong></p>
+                <form th:action="@{/takefast/update/disponibility}" method="post">
+                    <div class="form-group mb-2">
+                        <select id="filtroTipoDisp" class="form-control" style="max-width: 220px;">
+                            <option value="">-- Todos os tipos --</option>
+                            <option value="Entrada">Entrada</option>
+                            <option value="Principal">Principal</option>
+                            <option value="Sobremesa">Sobremesa</option>
+                            <option value="Bebida">Bebida</option>
                         </select>
                     </div>
-                </div>
-                <button type="submit" class="btn btn-primary btn-sm">Enviar</button>
-            </form>
+
+                    <div class="form-group mb-2">
+                        <select id="produtoDisp" name="name" class="form-control" required>
+                            <option value="">-- Selecione o produto --</option>
+                            <option th:each="d : ${listaBabybeef}"
+                                    th:value="${d.name}"
+                                    th:attr="data-specialty=${d.specialty}"
+                                    th:text="|${d.name} (${d.disponibility})|">
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-2">
+                        <select name="disponibility" class="form-control" style="max-width: 220px;">
+                            <option value="Sim">Sim</option>
+                            <option value="Não">Não</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Enviar</button>
+                </form>
+            </div>
+
+            <hr/>
+
+            <!-- Atualizar Valor -->
+            <div class="mt-4">
+                <p class="mb-1"><strong>Atualizar Valor</strong></p>
+                <form th:action="@{/takefast/update/value}" method="post">
+                    <div class="form-group mb-2">
+                        <select id="filtroTipoValor" class="form-control" style="max-width: 220px;">
+                            <option value="">-- Todos os tipos --</option>
+                            <option value="Entrada">Entrada</option>
+                            <option value="Principal">Principal</option>
+                            <option value="Sobremesa">Sobremesa</option>
+                            <option value="Bebida">Bebida</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-2">
+                        <select id="produtoValor" name="name" class="form-control" required>
+                            <option value="">-- Selecione o produto --</option>
+                            <option th:each="d : ${listaBabybeef}"
+                                    th:value="${d.name}"
+                                    th:attr="data-specialty=${d.specialty}"
+                                    th:text="|${d.name} (R$ ${#numbers.formatDecimal(d.value, 1, 2, 'COMMA')})|">
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-2">
+                        <input type="number" step="0.01" name="value" class="form-control"
+                               placeholder="Valor" style="max-width: 220px;" required/>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Enviar</button>
+                </form>
+            </div>
+
         </div>
+
     </section>
 </div>
 
-<label></label>
-
-<div class="layout-update">
-    <div class="container" id="valueUpdate">
-        <section class="layout-content">
-            <div th:replace="babybeef/alertValue"></div>
-            <form th:action="@{/takefast/update/value}" th:object="${babyBeef}" method="POST">
-                <div class="form-row">
-                    <div class="form-group col-md-6">
-                        <label for="nameValue">Atualizar Valor</label>
-                        <input type="text" class="form-control" id="nameValue"
-                               placeholder="Nome" autofocus="autofocus" th:field="*{name}"/>
-                        <input type="number" min="0.01" max="50000.00" step="0.01" id="value"
-                               placeholder="Valor" autofocus="autofocus" th:field="*{value}"/>
-                    </div>
-                </div>
-                <button type="submit" class="btn btn-primary btn-sm">Enviar</button>
-            </form>
-        </section>
-    </div>
-</div>
-
-<!-- Bootstrap core JavaScript================================================== -->
-<!-- Placed at the end of the document so the pages load faster -->
+<!-- Bootstrap core JavaScript -->
 <script src="/webjars/jquery/jquery.min.js"></script>
 <script src="/webjars/jquery-mask-plugin/dist/jquery.mask.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
 <script src="/webjars/bootstrap/js/bootstrap.min.js"></script>
 <script type="text/javascript">
-
     $(function () {
         $('[data-toggle="popover"]').popover();
     });
 
-	$(document).ready(function(){
-	    $(".navbar-toggle").click(function(){
-	        $(".sidebar").toggleClass("sidebar-open");
-	    })
-	});
+    $(document).ready(function () {
+        $(".navbar-toggle").click(function () {
+            $(".sidebar").toggleClass("sidebar-open");
+        });
 
+        function prepararFiltro(filtroId, produtoId) {
+            const $filtro = $(filtroId);
+            const $produto = $(produtoId);
+            const opcoesOriginais = $produto.find("option").map(function () {
+                const $opt = $(this);
+                return {
+                    value: $opt.val(),
+                    text: $opt.text(),
+                    specialty: $opt.attr("data-specialty") || ""
+                };
+            }).get();
 
+            function aplicarFiltro() {
+                const tipo = $filtro.val();
+                $produto.empty();
 
+                opcoesOriginais.forEach(function (opt) {
+                    if (!opt.value) {
+                        $produto.append($("<option>", { value: "", text: opt.text }));
+                        return;
+                    }
+                    if (!tipo || opt.specialty === tipo) {
+                        $produto.append($("<option>", {
+                            value: opt.value,
+                            text: opt.text,
+                            "data-specialty": opt.specialty
+                        }));
+                    }
+                });
 
+                $produto.val("");
+            }
 
+            $filtro.on("change", aplicarFiltro);
+        }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+        prepararFiltro("#filtroTipoDisp", "#produtoDisp");
+        prepararFiltro("#filtroTipoValor", "#produtoValor");
+    });
 </script>
 </body>
 </html>

@@ -3,7 +3,7 @@
       xmlns:th="http://www.thymeleaf.org"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
 <head>
-    <title>Babybeef</title>
+    <title>TakeFast</title>
     <meta charset="UTF-8"/>
     <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
@@ -26,8 +26,8 @@
                 <button type="button" class="btn btn-light navbar-toggle pull-left">
                     <i class=""></i>
                 </button>
-                <a class="navbar-brand navbar-toggle pull-left text-danger" href="/takefast/babybeef">
-                    <strong><em>Restaurante/Churrascaria Babybeef</em></strong>
+                <a class="navbar-brand navbar-toggle pull-left text-dark" href="/takefast/babybeef">
+                    <strong><em>Restaurante/Churrascaria TakeFast</em></strong>
                 </a>
             </div>
         </div>
@@ -63,7 +63,21 @@
             </div>
         </nav>
 
-        <div class="container" id="listagem">
+        <div class="container mt-3" id="listagem">
+            <!-- Filtro por especialidade -->
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label for="filtroEspecialidade" class="mb-1"><strong>Especialidade</strong></label>
+                    <select id="filtroEspecialidade" class="form-control">
+                        <option value="">Todas as especialidades</option>
+                        <option value="Entrada">Entrada</option>
+                        <option value="Principal">Principal</option>
+                        <option value="Sobremesa">Sobremesa</option>
+                        <option value="Bebida">Bebida</option>
+                    </select>
+                </div>
+            </div>
+
             <div class="table-responsive">
                 <table class="table table-striped table-hover table-sm">
                     <thead>
@@ -75,12 +89,12 @@
                         <th>Atualização da Disponibilidade</th>
                     </tr>
                     </thead>
-                    <tbody>
-                    <tr th:each="d : ${listaBabybeef}">
+                    <tbody id="tabelaBabybeefBody">
+                    <tr th:each="d : ${listaBabybeef}" th:attr="data-specialty=${d.specialty}">
                         <td th:text="${d.name}">Nome</td>
-                        <td th:text=${d.specialty}>Especialidade</td>
+                        <td th:text="${d.specialty}">Especialidade</td>
                         <td th:text="|R$ ${#numbers.formatDecimal(d.value, 1, 2, 'COMMA')}|"></td>
-                        <td th:text=${d.disponibility}>Disponibilidade</td>
+                        <td th:text="${d.disponibility}">Disponibilidade</td>
                         <td th:text="${#temporals.format(d.updateDisponibility, 'dd/MM/yyyy HH:mm:ss')}">2017/08/14</td>
                     </tr>
                     </tbody>
@@ -97,18 +111,25 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
 <script src="/webjars/bootstrap/js/bootstrap.min.js"></script>
 <script type="text/javascript">
-
     $(function () {
         $('[data-toggle="popover"]').popover();
     });
 
-	$(document).ready(function(){
-	    $(".navbar-toggle").click(function(){
-	        $(".sidebar").toggleClass("sidebar-open");
-	    })
-	});
+    $(document).ready(function () {
+        $(".navbar-toggle").click(function () {
+            $(".sidebar").toggleClass("sidebar-open");
+        });
 
+        $("#filtroEspecialidade").on("change", function () {
+            const esp = ($(this).val() || "").trim().toLowerCase();
 
+            $("#tabelaBabybeefBody tr").each(function () {
+                const linhaEsp = ($(this).attr("data-specialty") || "").trim().toLowerCase();
+                const visivel = !esp || linhaEsp === esp;
+                $(this).toggle(visivel);
+            });
+        });
+    });
 </script>
 </body>
 </html>

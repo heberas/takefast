@@ -3,7 +3,7 @@
       xmlns:th="http://www.thymeleaf.org"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
 <head>
-    <title>Babybeef</title>
+    <title>TakeFast</title>
     <meta charset="UTF-8"/>
     <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
@@ -26,8 +26,8 @@
                 <button type="button" class="btn btn-light navbar-toggle pull-left">
                     <i class=""></i>
                 </button>
-                <a class="navbar-brand navbar-toggle pull-left text-danger" href="/takefast/babybeef">
-                    <strong><em>Restaurante/Churrascaria Babybeef</em></strong>
+                <a class="navbar-brand navbar-toggle pull-left text-dark" href="/takefast/babybeef">
+                    <strong><em>Restaurante/Churrascaria TakeFast</em></strong>
                 </a>
             </div>
         </div>
@@ -63,7 +63,33 @@
             </div>
         </nav>
 
-        <div class="container" id="listagem">
+        <div class="container mt-3" id="listagem">
+            <!-- Especialidade fixa quando vier de /takefast/listar?specialty=... -->
+            <div class="form-inline mb-3"
+                 th:if="${param.specialty != null and !#strings.isEmpty(param.specialty[0])}">
+                <label for="specialtyFixa" class="mr-2"><strong>Especialidade:</strong></label>
+                <select id="specialtyFixa" class="form-control mr-2" disabled>
+                    <option th:value="${param.specialty[0]}" th:text="${param.specialty[0]}" selected></option>
+                </select>
+                <input type="hidden" name="specialty" th:value="${param.specialty[0]}"/>
+                <span th:if="${param.disponibility != null and !#strings.isEmpty(param.disponibility[0])}"
+                      class="badge badge-info"
+                      th:text="|Disponibilidade: ${param.disponibility[0]}|"></span>
+            </div>
+
+            <!-- Seletor de especialidade apenas quando não houver specialty na URL -->
+            <form class="form-inline mb-3" method="get" th:action="@{/takefast/listar}"
+                  th:if="${param.specialty == null or #strings.isEmpty(param.specialty[0])}">
+                <label for="specialty" class="mr-2"><strong>Especialidade:</strong></label>
+                <select id="specialty" name="specialty" class="form-control mr-2" required>
+                    <option value="Entrada">Entrada</option>
+                    <option value="Principal">Principal</option>
+                    <option value="Sobremesa">Sobremesa</option>
+                    <option value="Bebida">Bebida</option>
+                </select>
+                <button type="submit" class="btn btn-primary">Filtrar</button>
+            </form>
+
             <div class="table-responsive">
                 <table class="table table-striped table-hover table-sm">
                     <thead>
@@ -73,17 +99,18 @@
                         <th>Valor</th>
                         <th>Disponibilidade</th>
                         <th>Atualização da Disponibilidade</th>
+                        <th>Ações</th>
                     </tr>
                     </thead>
                     <tbody>
                     <tr th:each="d : ${listaEspecialidade}">
                         <td th:text="${d.name}">Nome</td>
-                        <td th:text=${d.specialty}>Especialidade</td>
+                        <td th:text="${d.specialty}">Especialidade</td>
                         <td th:text="|R$ ${#numbers.formatDecimal(d.value, 1, 2, 'COMMA')}|"></td>
-                        <td th:text=${d.disponibility}>Disponibilidade</td>
+                        <td th:text="${d.disponibility}">Disponibilidade</td>
                         <td th:text="${#temporals.format(d.updateDisponibility, 'dd/MM/yyyy HH:mm:ss')}">2017/08/14</td>
-                        <td colspan="2">
-                            <a class="btn btn-warning" href="/takefast/atualizar"
+                        <td>
+                            <a class="btn btn-warning btn-sm" href="/takefast/atualizar"
                                role="button">
                                 <span class="oi oi-loop-circular" title="Atualizar" aria-hidden="true"></span>
                             </a>

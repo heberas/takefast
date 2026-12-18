@@ -1,9 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt" xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:th="http://www.thymeleaf.org"
->
+      xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Babybeef</title>
+    <title>TakeFast</title>
     <meta charset="UTF-8"/>
     <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
@@ -27,7 +26,7 @@
                     <i class=""></i>
                 </button>
                 <a class="navbar-brand navbar-toggle pull-left text-danger" href="/takefast/babybeef">
-                    <strong><em>Restaurante/Churrascaria Babybeef</em></strong>
+                    <strong><em>Restaurante/Churrascaria TakeFast</em></strong>
                 </a>
             </div>
         </div>
@@ -63,17 +62,36 @@
             </div>
         </nav>
 
-        <div class="container" id="cadastro">
+        <div class="container mt-3" id="cadastro">
             <div th:replace="babybeef/alertExcluir"></div>
-            <form th:action="@{/takefast/excluir/item}" th:object="${babyBeef}" method="POST">
+
+            <form th:action="@{/takefast/excluir/item}" method="POST">
                 <div class="form-row">
+                    <div class="form-group col-md-4">
+                        <label for="filtroEspecialidade"><strong>Especialidade</strong></label>
+                        <select id="filtroEspecialidade" class="form-control">
+                            <option value="">Todas as especialidades</option>
+                            <option value="Entrada">Entrada</option>
+                            <option value="Principal">Principal</option>
+                            <option value="Sobremesa">Sobremesa</option>
+                            <option value="Bebida">Bebida</option>
+                        </select>
+                    </div>
+
                     <div class="form-group col-md-6">
-                        <label for="name">Excluir Ítem</label>
-                        <input type="text" class="form-control" id="name"
-                               placeholder="Nome" autofocus="autofocus" th:field="*{name}"/>
+                        <label for="name"><strong>Excluir Item</strong></label>
+                        <select id="name" name="name" class="form-control" required>
+                            <option value="">-- Selecione o item --</option>
+                            <option th:each="d : ${listaBabybeef}"
+                                    th:value="${d.name}"
+                                    th:attr="data-specialty=${d.specialty}"
+                                    th:text="|${d.name} (${d.specialty})|">
+                            </option>
+                        </select>
                     </div>
                 </div>
-                <button type="submit" class="btn btn-primary btn-sm">Enviar</button>
+
+                <button type="submit" class="btn btn-danger btn-sm">Enviar</button>
             </form>
         </div>
     </section>
@@ -86,49 +104,47 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
 <script src="/webjars/bootstrap/js/bootstrap.min.js"></script>
 <script type="text/javascript">
-
     $(function () {
         $('[data-toggle="popover"]').popover();
     });
 
-	$(document).ready(function(){
-	    $(".navbar-toggle").click(function(){
-	        $(".sidebar").toggleClass("sidebar-open");
-	    })
-	});
+    $(document).ready(function () {
+        $(".navbar-toggle").click(function () {
+            $(".sidebar").toggleClass("sidebar-open");
+        });
 
+        const $filtro = $("#filtroEspecialidade");
+        const $produto = $("#name");
+        const opcoesOriginais = $produto.find("option").map(function () {
+            const $opt = $(this);
+            return {
+                value: $opt.val(),
+                text: $opt.text(),
+                specialty: ($opt.attr("data-specialty") || "").trim().toLowerCase()
+            };
+        }).get();
 
+        $filtro.on("change", function () {
+            const tipo = ($(this).val() || "").trim().toLowerCase();
+            $produto.empty();
 
+            opcoesOriginais.forEach(function (opt) {
+                if (!opt.value) {
+                    $produto.append($("<option>", { value: "", text: opt.text }));
+                    return;
+                }
+                if (!tipo || opt.specialty === tipo) {
+                    $produto.append($("<option>", {
+                        value: opt.value,
+                        text: opt.text,
+                        "data-specialty": opt.specialty
+                    }));
+                }
+            });
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+            $produto.val("");
+        });
+    });
 </script>
 </body>
 </html>

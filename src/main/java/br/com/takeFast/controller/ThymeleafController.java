@@ -75,9 +75,15 @@ public class ThymeleafController {
     }
 
     @GetMapping("/atualizar")
-    public String atualizar(BabyBeef babyBeef) {
+    public String atualizar(
+            BabyBeef babyBeef,
+            ModelMap model,
+            @PageableDefault(sort = "value", direction = Sort.Direction.ASC, page = 0, size = 100) Pageable pageable) {
+
+        model.addAttribute("listaBabybeef", babyBeefService.retrieveBabyBeefPartner(pageable));
         return "/babybeef/atualizar";
     }
+
 
     @PostMapping("/update/disponibility")
     public String atualizarDisponibilidade(@RequestParam(required = true) String name, @RequestParam(required = true) String disponibility, RedirectAttributes attr) {
@@ -112,7 +118,12 @@ public class ThymeleafController {
     }
 
     @GetMapping("/excluir")
-    public String excluir(BabyBeef babyBeef) {
+    public String excluir(
+            BabyBeef babyBeef,
+            ModelMap model,
+            @PageableDefault(sort = "value", direction = Sort.Direction.ASC, page = 0, size = 100) Pageable pageable) {
+
+        model.addAttribute("listaBabybeef", babyBeefService.retrieveBabyBeefPartner(pageable));
         return "/babybeef/excluir";
     }
 
