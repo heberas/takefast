@@ -76,8 +76,6 @@
             $(".sidebar").toggleClass("sidebar-open");
         });
 
-        // Redirecionamento direto para o painel Babybeef ao clicar em Login
-        // (remova este bloco se quiser que o POST /takefast/partner trate o redirecionamento no Java)
         $("#loginForm").on("submit", function (e) {
             e.preventDefault();
             window.location.href = "/takefast/babybeef";

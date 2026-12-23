@@ -1,7 +1,6 @@
 package br.com.takeFast.repository;
 
 import br.com.takeFast.model.BabyBeef;
-import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -13,7 +12,6 @@ import java.util.List;
 
 public interface BabyBeefRepository extends JpaRepository<BabyBeef, Long> {
 
-    // UsandoNativeQuery
     @Query(value = "select id from baby_beef p where p.name like %:name%", nativeQuery = true)
     Long findByIdWhereName(String name);
 

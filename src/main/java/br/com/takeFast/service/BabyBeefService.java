@@ -15,6 +15,7 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+
 import java.math.BigDecimal;
 import java.math.MathContext;
 import java.time.LocalDateTime;
@@ -37,8 +38,6 @@ public class BabyBeefService {
 
     @Autowired
     private EntityManager em;
-
-    private static final String SPECIALTY = "ENTRADA";
 
     public BabyBeef createBabyBeef(@Valid BabyBeef babyBeef) {
 
@@ -74,26 +73,6 @@ public class BabyBeefService {
             Page<BabyBeef> listBabybeef = new PageImpl<>(list.subList(validateSize(list.size(), START), validateSize(list.size(), END)), pageable, list.size());
             return listBabybeef.getContent();
         }
-
-        //TODO (Filtrando parâmetro com allMatch em lista dentro de Objeto Lista)
-        //List<TripDto> tripsFilteredBySeatsAvailable = new ArrayList<>();
-        //trips.forEach(l -> {
-        //if (l.getParts().stream().allMatch(t -> t.getAvailableSeats() != 0)) {
-        //TripDto tripsEach = new TripDto();
-        //tripsEach.setFrom(l.getFrom());
-        //tripsEach.setTo(l.getTo());
-        //tripsEach.setType(l.getType());
-        //tripsEach.setPrice(l.getPrice());
-        //tripsEach.setReferencePrice(l.getReferencePrice());
-        //tripsEach.setOriginalPrice(l.getOriginalPrice());
-        //tripsEach.setWaitingTime(l.getWaitingTime());
-        //tripsEach.setDuration(l.getDuration());
-        //tripsEach.setParts(l.getParts());
-        //tripsFilteredBySeatsAvailable.add(tripsEach);
-        //};
-
-        //});
-        //return tripsFilteredBySeatsAvailable;
 
 
         if (disponibility == null) {
@@ -210,25 +189,6 @@ public class BabyBeefService {
         return HttpStatus.OK;
     }
 
-    public static List<BabyBeef> toListTakeFast(List<BabyBeef> lista) {
-
-        for (BabyBeef babyBeef : lista) {
-            if (babyBeef.getName() != "Name") {
-                // TODO ()
-                if (babyBeef.getSpecialty().equalsIgnoreCase(SPECIALTY) && babyBeef.getCreated().equals(LocalDateTime.now())) {
-                    // TODO ()
-                }
-            }
-        }
-
-        List<BabyBeef> list = new ArrayList<>();
-        lista.forEach(l -> {
-            BabyBeef babyBeef = new BabyBeef();
-            list.add(babyBeef);
-        });
-        return list;
-    }
-
     public static BigDecimal toRoundCurrency(BigDecimal value) {
         return value.setScale(2);
     }
@@ -249,32 +209,11 @@ public class BabyBeefService {
                 list.add(babyBeef);
 
             });
-            // TODO(convertendo lista em objeto Page)
+
             Page<BabyBeef> pages = new PageImpl<BabyBeef>(list, (pageable), list.size());
             return pages;
 
         }
-
-        //TODO (Filtrando parâmetro com allMatch em lista dentro de Objeto Lista)
-        //List<TripDto> tripsFilteredBySeatsAvailable = new ArrayList<>();
-        //trips.forEach(l -> {
-        //if (l.getParts().stream().allMatch(t -> t.getAvailableSeats() != 0)) {
-        //TripDto tripsEach = new TripDto();
-        //tripsEach.setFrom(l.getFrom());
-        //tripsEach.setTo(l.getTo());
-        //tripsEach.setType(l.getType());
-        //tripsEach.setPrice(l.getPrice());
-        //tripsEach.setReferencePrice(l.getReferencePrice());
-        //tripsEach.setOriginalPrice(l.getOriginalPrice());
-        //tripsEach.setWaitingTime(l.getWaitingTime());
-        //tripsEach.setDuration(l.getDuration());
-        //tripsEach.setParts(l.getParts());
-        //tripsFilteredBySeatsAvailable.add(tripsEach);
-        //};
-
-        //});
-        //return tripsFilteredBySeatsAvailable;
-
 
         if (disponibility == null) {
             List<BabyBeef> listFiltered = paginationRepository.findAllBySpecialty(pageable).stream().filter(t -> t.getSpecialty().equals(specialty)).collect(Collectors.toList());
