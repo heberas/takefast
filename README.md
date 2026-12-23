@@ -3,21 +3,7 @@ Project TakeFast
 Database: MYSQL
 -------------------
 create database take_fast;
-
-desc baby_beef;
-
-select * from baby_beef order by specialty;
-
-select id, created, disponibility, name, specialty, update_disponibility, value from baby_beef where specialty = 'Principal';
-
-select id from baby_beef p where p.name like '%Rolinho+de+Goiaba%';
-
-update baby_beef set disponibility = 'Sim' where id = '1';
-
-delete from baby_beef where id = 1;
-
 -------------------
-
 curl --location --request POST 'http://localhost:8085/takeFast/create/babyBeef' \
 --header 'Content-Type: application/json' \
 --data-raw '{
@@ -66,6 +52,7 @@ curl --location --request GET 'http://localhost:8085/takefast/babybeef'
 -------------------
 http://192.168.15.4:8085/takefast/babybeef
 http://192.168.15.4:8085/swagger-ui/index.html
+
 -------------------
 
 ![img.png](img.png)
