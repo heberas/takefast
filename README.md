@@ -18,7 +18,7 @@ delete from baby_beef where id = 1;
 
 -------------------
 
-curl --location --request POST 'http://localhost:8080/takeFast/create/babyBeef' \
+curl --location --request POST 'http://localhost:8085/takeFast/create/babyBeef' \
 --header 'Content-Type: application/json' \
 --data-raw '{
 "name": "Rolinho de Carne",
@@ -26,13 +26,13 @@ curl --location --request POST 'http://localhost:8080/takeFast/create/babyBeef' 
 "value": 5.90
 }'
 
-curl --location --request GET 'http://localhost:8080/takeFast/retrieve/babyBeef?specialty=Principal&disponibility=Sim' \
+curl --location --request GET 'http://localhost:8085/takeFast/retrieve/babyBeef?specialty=Principal&disponibility=Sim' \
 --header 'Content-Type: application/json'
 
-curl --location --request GET 'http://localhost:8080/takeFast/babyBeef' \
+curl --location --request GET 'http://localhost:8085/takeFast/babyBeef' \
 --header 'Content-Type: application/json'
 
-curl --location --request POST 'http://localhost:8080/takeFast/calculate' \
+curl --location --request POST 'http://localhost:8085/takeFast/calculate' \
 --header 'Content-Type: application/json' \
 --data-raw '[
 {
@@ -55,13 +55,13 @@ curl --location --request POST 'http://localhost:8080/takeFast/calculate' \
 }
 ]'
 
-curl --location --request PUT 'http://localhost:8080/takeFast/update/disponibility/babyBeef?name=Rolinho De Goiaba&disponibility=Não' \
+curl --location --request PUT 'http://localhost:8085/takeFast/update/disponibility/babyBeef?name=Rolinho De Goiaba&disponibility=Não' \
 --header 'Content-Type: application/json'
 
-curl --location --request PUT 'http://localhost:8080/takeFast/update/value/babyBeef?value=8.50&name=Rolinho De Goiaba' \
+curl --location --request PUT 'http://localhost:8085/takeFast/update/value/babyBeef?value=8.50&name=Rolinho De Goiaba' \
 --header 'Content-Type: application/json'
 
-curl --location --request GET 'http://localhost:8080/takefast/babybeef'
+curl --location --request GET 'http://localhost:8085/takefast/babybeef'
 
 -------------------
 http://192.168.15.4:8085/takefast/babybeef
