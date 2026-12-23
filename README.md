@@ -1,8 +1,9 @@
 Project TakeFast
+-------------------
 
 Database: MYSQL
--------------------
 create database take_fast;
+
 -------------------
 curl --location --request POST 'http://localhost:8085/takeFast/create/babyBeef' \
 --header 'Content-Type: application/json' \
@@ -50,9 +51,9 @@ curl --location --request PUT 'http://localhost:8085/takeFast/update/value/babyB
 curl --location --request GET 'http://localhost:8085/takefast/babybeef'
 
 -------------------
+
 http://192.168.15.4:8085/takefast/babybeef
 http://192.168.15.4:8085/swagger-ui/index.html
 
--------------------
 
 ![img.png](img.png)
