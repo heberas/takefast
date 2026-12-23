@@ -2,6 +2,7 @@ Project TakeFast
 -------------------
 
 Database: MYSQL
+
 create database take_fast;
 
 -------------------
@@ -53,6 +54,7 @@ curl --location --request GET 'http://localhost:8085/takefast/babybeef'
 -------------------
 
 http://192.168.15.4:8085/takefast/babybeef
+
 http://192.168.15.4:8085/swagger-ui/index.html
 
 
