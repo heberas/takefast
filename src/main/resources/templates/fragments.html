@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- 1. Head compartilhado -->
+<head th:fragment="head(titulo, comEstilo)">
+    <meta charset="UTF-8"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
+    <meta name="description" content=""/>
+    <meta name="author" content=""/>
+    <title th:text="${titulo}">BabyBeef</title>
+    <link rel="icon" href="/image/favicon.png"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="/webjars/bootstrap/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="/webjars/open-iconic/1.1.1/font/css/open-iconic-bootstrap.min.css" rel="stylesheet"/>
+
+    <!-- Custom styles for this template -->
+    <link th:if="${comEstilo}" href="/css/style.css" rel="stylesheet"/>
+</head>
+
+<!-- 2. Header + Sidebar + Barra superior -->
+<th:block th:fragment="topoApp(brandClass, comMenuCompleto, comVoltar)">
+    <header>
+        <nav class="navbar navbar-light bg-white border-bottom fixed-top">
+            <div class="container-fluid">
+                <div class="navbar-header">
+                    <button type="button" class="btn btn-light navbar-toggle pull-left">
+                        <i class=""></i>
+                    </button>
+                    <a class="navbar-brand navbar-toggle pull-left"
+                       th:classappend="${brandClass}" href="/takefast/babybeef">
+                        <strong><em>Restaurante BabyBeef</em></strong>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <aside>
+        <nav class="sidebar sidebar-open">
+            <ul class="nav nav-pills">
+                <li class="nav-item">
+                    <a class="nav-link" href="/"><i class="oi oi-menu"></i> <span>Menu</span></a>
+                </li>
+            </ul>
+
+            <ul class="nav nav-pills" th:if="${comMenuCompleto}">
+                <li class="nav-item"><span class="nav-link active">Menu</span></li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/takefast/cadastro"><i class="oi oi-plus"></i> <span>Cadastrar</span></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/takefast/lista"><i class="oi oi-clipboard"></i> <span>Listar</span></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/takefast/atualizar"><i class="oi oi-reload"></i> <span>Atualizar</span></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/takefast/excluir"><i class="oi oi-circle-x"></i> <span>Excluir</span></a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <nav class="navbar navbar-expand-md bg-light">
+        <div class="collapse navbar-collapse" id="navbarsExampleDefault">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item active">
+                    <i class="oi oi-caret-right"></i>
+                    <span></span>
+                </li>
+            </ul>
+            <a th:if="${comVoltar}" class="btn btn-primary btn-md" href="/takefast/babybeef" role="button">
+                <i class="oi oi-arrow-thick-left" aria-hidden="true"></i>
+                <span>Voltar</span>
+            </a>
+        </div>
+    </nav>
+</th:block>
+
+<!-- 3. Alertas reutilizáveis (sucesso e erro) -->
+<th:block th:fragment="alerts(successMsg, failMsg)">
+    <div th:if="${!#strings.isEmpty(successMsg)}"
+         class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="oi oi-check" aria-hidden="true"></i>
+        <strong th:text="${successMsg}"></strong>
+        <button type="button" class="close" data-dismiss="alert" aria-label="Fechar">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+
+    <div th:if="${!#strings.isEmpty(failMsg)}"
+         class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="oi oi-warning" aria-hidden="true"></i>
+        <strong th:text="${failMsg}"></strong>
+        <button type="button" class="close" data-dismiss="alert" aria-label="Fechar">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+</th:block>
+
+<!-- 4. Opções de especialidade -->
+<th:block th:fragment="opcoesEspecialidade">
+    <option value="Entrada">Entrada</option>
+    <option value="Principal">Principal</option>
+    <option value="Sobremesa">Sobremesa</option>
+    <option value="Bebida">Bebida</option>
+</th:block>
+
+<!-- 5. Tabela compartilhada (listaEspecialidade e listaBabybeef) -->
+<div th:fragment="tabela(itens, tbodyId, comAcoes)" class="table-responsive">
+    <table class="table table-striped table-hover table-sm">
+        <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Especialidade</th>
+            <th>Valor</th>
+            <th>Disponibilidade</th>
+            <th>Atualização da Disponibilidade</th>
+            <th th:if="${comAcoes}">Ações</th>
+        </tr>
+        </thead>
+        <tbody th:attr="id=${tbodyId}">
+        <tr th:each="d : ${itens}" th:attr="data-specialty=${d.specialty}">
+            <td th:text="${d.name}">Nome</td>
+            <td th:text="${d.specialty}">Especialidade</td>
+            <td th:text="|R$ ${#numbers.formatDecimal(d.value, 1, 2, 'COMMA')}|"></td>
+            <td th:text="${d.disponibility}">Disponibilidade</td>
+            <td th:text="${#temporals.format(d.updateDisponibility, 'dd/MM/yyyy HH:mm:ss')}"></td>
+            <td th:if="${comAcoes}">
+                <a class="btn btn-warning btn-sm" href="/takefast/atualizar" role="button">
+                    <span class="oi oi-loop-circular" title="Atualizar" aria-hidden="true"></span>
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- 6. Scripts base + helpers de filtro -->
+<th:block th:fragment="scripts">
+    <script src="/webjars/jquery/jquery.min.js"></script>
+    <script src="/webjars/jquery-mask-plugin/dist/jquery.mask.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+    <script src="/webjars/bootstrap/js/bootstrap.min.js"></script>
+    <script type="text/javascript">
+        $(function () {$('[data-toggle="popover"]').popover();
+        });
+
+        $(document).ready(function () {$(".navbar-toggle").click(function () {
+                $(".sidebar").toggleClass("sidebar-open");
+            });
+        });
+
+        function filtrarTabelaPorEspecialidade(selectId, tbodyId) {
+            $(selectId).on("change", function () {
+                const esp = ($(this).val() || "").trim().toLowerCase();
+                $("#" + tbodyId + " tr").each(function () {
+                    const linhaEsp = ($(this).attr("data-specialty") || "").trim().toLowerCase();
+                    $(this).toggle(!esp || linhaEsp === esp);
+                });
+            });
+        }
+
+        function prepararFiltro(filtroId, produtoId) {
+            const $filtro =$(filtroId);
+            const $produto =$(produtoId);
+            const opcoesOriginais = $produto.find("option").map(function () {
+                const $opt =$(this);
+                return {
+                    value: $opt.val(),
+                    text: $opt.text(),
+                    specialty: ($opt.attr("data-specialty") || "").trim().toLowerCase()
+                };
+            }).get();
+
+            $filtro.on("change", function () {
+                const tipo = ($(this).val() || "").trim().toLowerCase();
+                $produto.empty();
+
+                opcoesOriginais.forEach(function (opt) {
+                    if (!opt.value) {
+                        $produto.append($("<option>", { value: "", text: opt.text }));
+                        return;
+                    }
+                    if (!tipo || opt.specialty === tipo) {
+                        $produto.append($("<option>", {
+                            value: opt.value,
+                            text: opt.text,
+                            "data-specialty": opt.specialty
+                        }));
+                    }
+                });
+
+                $produto.val("");
+            });
+        }
+    </script>
+</th:block>
+
+</body>
+</html>

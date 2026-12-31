@@ -1,69 +1,13 @@
 <!DOCTYPE html>
-<html lang="pt" xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:th="http://www.thymeleaf.org">
-<head>
-    <title>BabyBeef</title>
-    <meta charset="UTF-8"/>
-    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
-    <meta name="description" content=""/>
-    <meta name="author" content=""/>
-    <link rel="icon" href="/image/favicon.png"/>
-
-    <!-- Bootstrap core CSS -->
-    <link href="/webjars/bootstrap/css/bootstrap.min.css" rel="stylesheet"/>
-    <link href="/webjars/open-iconic/1.1.1/font/css/open-iconic-bootstrap.min.css" rel="stylesheet"/>
-
-    <!-- Custom styles for this template -->
-    <link href="/css/style.css" rel="stylesheet"/>
-</head>
+<html lang="pt" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('BabyBeef', true)}"></head>
 <body>
-<header>
-    <nav class="navbar navbar-light bg-white border-bottom fixed-top">
-        <div class="container-fluid">
-            <div class="navbar-header">
-                <button type="button" class="btn btn-light navbar-toggle pull-left">
-                    <i class=""></i>
-                </button>
-                <a class="navbar-brand navbar-toggle pull-left text-danger" href="/takefast/babybeef">
-                    <strong><em>Restaurante BabyBeef</em></strong>
-                </a>
-            </div>
-        </div>
-    </nav>
-</header>
+<th:block th:replace="~{fragments :: topoApp('text-danger', false, true)}"></th:block>
 
 <div class="layout-main">
-
-    <aside>
-        <nav class="sidebar sidebar-open">
-            <ul class="nav nav-pills">
-                <li class="nav-item"><a class="nav-link " href="/"> <i
-                        class="oi oi-menu"></i> <span>Menu</span>
-                </a></li>
-            </ul>
-        </nav>
-    </aside>
-
     <section class="layout-content">
-
-        <nav class="navbar navbar-expand-md bg-light">
-            <div class="collapse navbar-collapse" id="navbarsExampleDefault">
-                <ul class="navbar-nav mr-auto">
-                    <li class="nav-item active">
-                        <i class="oi oi-caret-right"></i>
-                        <span></span>
-                    </li>
-                </ul>
-                <a class="btn btn-primary btn-md" href="/takefast/babybeef" role="button">
-                    <span class="" title="Voltar" aria-hidden="true"></span> <i class="oi oi-arrow-thick-left"></i>
-                    <span>Voltar</span>
-                </a>
-            </div>
-        </nav>
-
         <div class="container mt-3" id="cadastro">
-            <div th:replace="babybeef/alertExcluir"></div>
+            <th:block th:replace="~{fragments :: alerts(${successDelete}, ${failDelete})}"></th:block>
 
             <form th:action="@{/takefast/excluir/item}" method="POST">
                 <div class="form-row">
@@ -71,10 +15,7 @@
                         <label for="filtroEspecialidade"><strong>Especialidade</strong></label>
                         <select id="filtroEspecialidade" class="form-control">
                             <option value="">Todas as especialidades</option>
-                            <option value="Entrada">Entrada</option>
-                            <option value="Principal">Principal</option>
-                            <option value="Sobremesa">Sobremesa</option>
-                            <option value="Bebida">Bebida</option>
+                            <th:block th:replace="~{fragments :: opcoesEspecialidade}"></th:block>
                         </select>
                     </div>
 
@@ -97,53 +38,10 @@
     </section>
 </div>
 
-<!-- Bootstrap core JavaScript================================================== -->
-<!-- Placed at the end of the document so the pages load faster -->
-<script src="/webjars/jquery/jquery.min.js"></script>
-<script src="/webjars/jquery-mask-plugin/dist/jquery.mask.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
-<script src="/webjars/bootstrap/js/bootstrap.min.js"></script>
+<th:block th:replace="~{fragments :: scripts}"></th:block>
 <script type="text/javascript">
-    $(function () {
-        $('[data-toggle="popover"]').popover();
-    });
-
     $(document).ready(function () {
-        $(".navbar-toggle").click(function () {
-            $(".sidebar").toggleClass("sidebar-open");
-        });
-
-        const $filtro = $("#filtroEspecialidade");
-        const $produto = $("#name");
-        const opcoesOriginais = $produto.find("option").map(function () {
-            const $opt = $(this);
-            return {
-                value: $opt.val(),
-                text: $opt.text(),
-                specialty: ($opt.attr("data-specialty") || "").trim().toLowerCase()
-            };
-        }).get();
-
-        $filtro.on("change", function () {
-            const tipo = ($(this).val() || "").trim().toLowerCase();
-            $produto.empty();
-
-            opcoesOriginais.forEach(function (opt) {
-                if (!opt.value) {
-                    $produto.append($("<option>", { value: "", text: opt.text }));
-                    return;
-                }
-                if (!tipo || opt.specialty === tipo) {
-                    $produto.append($("<option>", {
-                        value: opt.value,
-                        text: opt.text,
-                        "data-specialty": opt.specialty
-                    }));
-                }
-            });
-
-            $produto.val("");
-        });
+        prepararFiltro("#filtroEspecialidade", "#name");
     });
 </script>
 </body>

@@ -1,86 +1,12 @@
 <!DOCTYPE html>
-<html lang="pt" xmlns="http://www.w3.org/1999/xhtml"
->
-<head>
-    <title>BabyBeef</title>
-    <meta charset="UTF-8"/>
-    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
-    <meta name="description" content=""/>
-    <meta name="author" content=""/>
-    <link rel="icon" href="/image/favicon.png"/>
-
-    <!-- Bootstrap core CSS -->
-    <link href="/webjars/bootstrap/css/bootstrap.min.css" rel="stylesheet"/>
-    <link href="/webjars/open-iconic/1.1.1/font/css/open-iconic-bootstrap.min.css" rel="stylesheet"/>
-
-    <!-- Custom styles for this template -->
-    <link href="/css/style.css" rel="stylesheet"/>
-</head>
+<html lang="pt" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('BabyBeef', true)}"></head>
 <body>
-<header>
-    <nav class="navbar navbar-light bg-white border-bottom fixed-top">
-        <div class="container-fluid">
-            <div class="navbar-header">
-                <button type="button" class="btn btn-light navbar-toggle pull-left">
-                    <i class=""></i>
-                </button>
-                <a class="navbar-brand navbar-toggle pull-left text-dark" href="/takefast/babybeef">
-                    <strong><em>Restaurante BabyBeef</em></strong>
-                </a>
-            </div>
-        </div>
-    </nav>
-</header>
-
+<th:block th:replace="~{fragments :: topoApp('text-dark', true, false)}"></th:block>
 
 <div class="layout-main">
-
-    <aside>
-        <nav class="sidebar sidebar-open">
-            <ul class="nav nav-pills">
-                <li class="nav-item"><a class="nav-link " href="/"> <i
-                        class="oi oi-menu"></i> <span>Menu</span>
-                </a></li>
-            </ul>
-
-            <ul class="nav nav-pills">
-                <li class="nav-item"><span class="nav-link active">Menu</span></li>
-                <li class="nav-item"><a class="nav-link"
-                                        href="/takefast/cadastro"> <i class="oi oi-plus"></i>
-                    <span>Cadastrar</span>
-                </a></li>
-                <li class="nav-item"><a class="nav-link"
-                                        href="/takefast/lista"> <i class="oi oi-clipboard"></i>
-                    <span>Listar</span>
-                </a></li>
-                <li class="nav-item"><a class="nav-link"
-                                        href="/takefast/atualizar"> <i class="oi oi-reload"></i>
-                    <span>Atualizar</span>
-                </a></li>
-                <li class="nav-item"><a class="nav-link"
-                                        href="/takefast/excluir"> <i class="oi oi-circle-x"></i>
-                    <span>Excluir</span>
-                </a></li>
-            </ul>
-        </nav>
-    </aside>
-
     <section class="layout-content">
-
-        <nav class="navbar navbar-expand-md bg-light">
-            <div class="collapse navbar-collapse" id="navbarsExampleDefault">
-                <ul class="navbar-nav mr-auto">
-                    <li class="nav-item active">
-                        <i class="oi oi-caret-right"></i>
-                        <span></span>
-                    </li>
-                </ul>
-            </div>
-        </nav>
-
         <div class="container" id="listagem">
-
             <div class="table-responsive">
                 <table class="table table-striped table-hover table-sm">
                     <thead>
@@ -90,70 +16,19 @@
                     </tr>
                     </thead>
                     <tbody>
-                    <tr>
-                        <td>Bebida</td>
+                    <tr th:each="esp : ${ {'Bebida', 'Entrada', 'Principal', 'Sobremesa'} }">
+                        <td th:text="${esp}"></td>
                         <td colspan="2">
-                            <a class="btn btn-primary" href="/takefast/listar?specialty=Bebida"
-                               role="button">
+                            <a class="btn btn-primary"
+                               th:href="@{/takefast/listar(specialty=${esp})}" role="button">
                                 <span class="oi oi-clipboard" title="Listar" aria-hidden="true"></span>
                             </a>
-                            <a class="btn btn-success" href="/takefast/listar?specialty=Bebida&disponibility=Sim"
-                               role="button">
+                            <a class="btn btn-success"
+                               th:href="@{/takefast/listar(specialty=${esp}, disponibility='Sim')}" role="button">
                                 <span class="oi oi-circle-check" title="Disponível" aria-hidden="true"></span>
                             </a>
-                            <a class="btn btn-danger" href="/takefast/listar?specialty=Bebida&disponibility=Não"
-                               role="button">
-                                <span class="oi oi-ban" title="Indisponível" aria-hidden="true"></span>
-                            </a>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Entrada</td>
-                        <td colspan="2">
-                            <a class="btn btn-primary" href="/takefast/listar?specialty=Entrada"
-                               role="button">
-                                <span class="oi oi-clipboard" title="Listar" aria-hidden="true"></span>
-                            </a>
-                            <a class="btn btn-success" href="/takefast/listar?specialty=Entrada&disponibility=Sim"
-                               role="button">
-                                <span class="oi oi-circle-check" title="Disponível" aria-hidden="true"></span>
-                            </a>
-                            <a class="btn btn-danger" href="/takefast/listar?specialty=Entrada&disponibility=Não"
-                               role="button">
-                                <span class="oi oi-ban" title="Indisponível" aria-hidden="true"></span>
-                            </a>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Principal</td>
-                        <td colspan="2">
-                            <a class="btn btn-primary" href="/takefast/listar?specialty=Principal"
-                               role="button">
-                                <span class="oi oi-clipboard" title="Listar" aria-hidden="true"></span>
-                            </a>
-                            <a class="btn btn-success" href="/takefast/listar?specialty=Principal&disponibility=Sim"
-                               role="button">
-                                <span class="oi oi-circle-check" title="Disponível" aria-hidden="true"></span>
-                            </a>
-                            <a class="btn btn-danger" href="/takefast/listar?specialty=Principal&disponibility=Não"
-                               role="button">
-                                <span class="oi oi-ban" title="Indisponível" aria-hidden="true"></span>
-                            </a>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Sobremesa</td>
-                        <td colspan="2">
-                            <a class="btn btn-primary" href="/takefast/listar?specialty=Sobremesa"
-                               role="button">
-                                <span class="oi oi-clipboard" title="Listar" aria-hidden="true"></span>
-                            </a>
-                            <a class="btn btn-success" href="/takefast/listar?specialty=Sobremesa&disponibility=Sim"
-                               role="button">
-                                <span class="oi oi-circle-check" title="Disponível" aria-hidden="true"></span>
-                            </a>
-                            <a class="btn btn-danger" href="/takefast/listar?specialty=Sobremesa&disponibility=Não"
-                               role="button">
+                            <a class="btn btn-danger"
+                               th:href="@{/takefast/listar(specialty=${esp}, disponibility='Não')}" role="button">
                                 <span class="oi oi-ban" title="Indisponível" aria-hidden="true"></span>
                             </a>
                         </td>
@@ -162,37 +37,15 @@
                 </table>
             </div>
         </div>
-
     </section>
-
 </div>
 
 <footer align="right" class="layout-footer">
     <div class="container">
-        <span class="footer-copy"> &copy; 2026 by TakeFast.</span>
+        <span class="footer-copy">&copy; 2026 by TakeFast.</span>
     </div>
 </footer>
 
-<!-- Bootstrap core JavaScript================================================== -->
-<!-- Placed at the end of the document so the pages load faster -->
-<script src="/webjars/jquery/jquery.min.js"></script>
-<script src="/webjars/jquery-mask-plugin/dist/jquery.mask.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
-<script src="/webjars/bootstrap/js/bootstrap.min.js"></script>
-<script type="text/javascript">
-
-    $(function () {
-        $('[data-toggle="popover"]').popover();
-    });
-
-	$(document).ready(function(){
-	    $(".navbar-toggle").click(function(){
-	        $(".sidebar").toggleClass("sidebar-open");
-	    })
-	});
-
-
-
-</script>
+<th:block th:replace="~{fragments :: scripts}"></th:block>
 </body>
 </html>

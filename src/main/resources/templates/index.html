@@ -1,15 +1,6 @@
 <!DOCTYPE html>
-<html lang="pt"
-      xmlns:th="http://www.thymeleaf.org"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
-<head>
-    <meta charset="UTF-8">
-    <title>Home</title>
-
-    <!-- Bootstrap core CSS -->
-    <link href="/webjars/bootstrap/css/bootstrap.min.css" rel="stylesheet"/>
-    <link href="/webjars/open-iconic/1.1.1/font/css/open-iconic-bootstrap.min.css" rel="stylesheet"/>
-</head>
+<html lang="pt" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Home', false)}"></head>
 <body>
 <div class="container mt-5">
     <div class="row align-items-center">
@@ -61,21 +52,9 @@
     </div>
 </footer>
 
-<!-- Bootstrap core JavaScript -->
-<script src="/webjars/jquery/jquery.min.js"></script>
-<script src="/webjars/jquery-mask-plugin/dist/jquery.mask.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
-<script src="/webjars/bootstrap/js/bootstrap.min.js"></script>
+<th:block th:replace="~{fragments :: scripts}"></th:block>
 <script type="text/javascript">
-    $(function () {
-        $('[data-toggle="popover"]').popover();
-    });
-
     $(document).ready(function () {
-        $(".navbar-toggle").click(function () {
-            $(".sidebar").toggleClass("sidebar-open");
-        });
-
         $("#loginForm").on("submit", function (e) {
             e.preventDefault();
             window.location.href = "/takefast/babybeef";
